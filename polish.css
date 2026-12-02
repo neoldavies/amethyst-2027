@@ -41,3 +41,6 @@ html.dark .trust-inner .stars,html.dark .review-rating .stars{color:#bfe0b8}
 .category-number{color:var(--sage-text)}
 .review-quote .qm{color:var(--sage-text)}
 .text-link{border-bottom-color:var(--sage)}
+@media (prefers-reduced-motion:no-preference){.review-slide.is-entering{animation:review-in .9s ease both}.review-slide.is-entering .qm{animation:qm-settle 2.6s ease both}}
+@keyframes review-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes qm-settle{from{color:var(--accent-bright)}to{color:var(--sage-text)}}
