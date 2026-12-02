@@ -31,9 +31,9 @@ html.dark .theme-button .sun{display:block}
 
 main h1,main h2,main h3{color:var(--heading)}
 .hero h1 em,.enquiry-hero h1 em{color:var(--accent-bright)}
-.contact-section :is(h1,h2,h3),.gallery-section :is(h1,h2,h3),.gift-section :is(h1,h2,h3){color:var(--white)}
+.contact-section :is(h1,h2,h3),.gallery-section :is(h1,h2,h3){color:var(--white)}
 @supports (-webkit-background-clip:text) or (background-clip:text){.hero h1 .fade{display:inline-block;padding-bottom:.08em;background:linear-gradient(90deg,var(--fade-from) 0%,var(--fade-from) 8%,var(--fade-to) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}}
-.trust-inner .stars,.review-rating .stars{color:var(--sage)}
+.trust-inner .stars,.review-rating .stars{color:var(--sage-text)}
 .eyebrow{color:var(--sage-text)}
 .gallery-section .eyebrow,.contact-section .eyebrow{color:#d5bcdf}
 .trust-inner b{color:var(--sage-text)}
