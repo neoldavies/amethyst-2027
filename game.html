@@ -117,7 +117,7 @@
         #timer.timer-warning { color: var(--danger); font-weight: 900; }
         body.high-contrast .card.flipped { background: #fff !important; color: #000 !important; }
     </style>
-<style>.brand{text-decoration:none}.icon-btn:focus-visible,.card:focus-visible{outline:2px solid var(--gold);outline-offset:3px}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style></head>
+<style>.brand{text-decoration:none}.back-link{display:inline-block;margin-top:14px;padding:10px 6px;font-size:.8rem;color:var(--gold);text-decoration:underline;text-underline-offset:3px}.footer .back-link{margin-top:2px}.back-link:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.icon-btn:focus-visible,.card:focus-visible{outline:2px solid var(--gold);outline-offset:3px}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style></head>
 <body>
 <div id="game-container">
     <div class="top-nav">
@@ -138,12 +138,14 @@
     </div>
     <div class="footer">
         <p class="hint" id="level-hint"></p>
+        <a class="back-link" href="index.html">&larr; Back to Amethyst Nails &amp; Beauty</a>
     </div>
     <div id="overlay" class="overlay">
         <h2 id="overlay-title" style="color:var(--gold); font-family:'Playfair Display';"></h2>
         <p id="overlay-msg" style="margin:12px 0; font-size: 1rem;"></p>
         <div id="bonus-info" style="color:#356344; font-weight:bold; font-size:0.8rem"></div>
         <button id="overlay-btn" class="main-btn" onclick="initAndStart()">Begin</button>
+        <a class="back-link" href="index.html">&larr; Back to Amethyst Nails &amp; Beauty</a>
     </div>
 </div>
 <script>
