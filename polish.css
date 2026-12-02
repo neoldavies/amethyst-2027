@@ -38,3 +38,6 @@ main h1,main h2,main h3{color:var(--heading)}
 .gallery-section .eyebrow,.contact-section .eyebrow{color:#d5bcdf}
 .trust-inner b{color:var(--sage-text)}
 html.dark .trust-inner .stars,html.dark .review-rating .stars{color:#bfe0b8}
+.category-number{color:var(--sage-text)}
+.review-quote .qm{color:var(--sage-text)}
+.text-link{border-bottom-color:var(--sage)}
