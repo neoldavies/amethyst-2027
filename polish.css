@@ -36,3 +36,5 @@ main h1,main h2,main h3{color:var(--heading)}
 .trust-inner .stars,.review-rating .stars{color:var(--sage)}
 .eyebrow{color:var(--sage-text)}
 .gallery-section .eyebrow,.contact-section .eyebrow{color:#d5bcdf}
+.trust-inner b{color:var(--sage-text)}
+html.dark .trust-inner .stars,html.dark .review-rating .stars{color:#bfe0b8}
