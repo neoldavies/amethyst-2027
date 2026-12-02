@@ -9,4 +9,4 @@ themeButton.addEventListener('click',()=>{document.documentElement.classList.tog
 const gallery=document.querySelector('#gallery-track');document.querySelectorAll('[data-scroll]').forEach(b=>b.addEventListener('click',()=>gallery.scrollBy({left:Number(b.dataset.scroll)*265,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})));
 document.querySelectorAll('[data-open-price]').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.price-category').forEach(d=>{d.open=d.querySelector('summary').textContent.includes(a.dataset.openPrice)})}));
 // Each category stays open until the visitor chooses to close it.
-document.querySelector('#copyright-year').textContent=Math.max(2027,new Date().getFullYear());
+document.querySelector('#copyright-year').textContent=new Date().getFullYear();

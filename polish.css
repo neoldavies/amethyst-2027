@@ -47,3 +47,4 @@ html.dark .trust-inner .stars,html.dark .review-rating .stars{color:#bfe0b8}
 @property --reach{syntax:'<percentage>';inherits:false;initial-value:100%}
 @media (prefers-reduced-motion:no-preference){.hero h1 .fade{animation:colour-breathe 9s ease-in-out infinite alternate}}
 @keyframes colour-breathe{from{--reach:100%}to{--reach:72%}}
+.gallery-note{font-size:12px;line-height:1.6;color:#d5bcdf;margin-top:14px;padding-bottom:6px}
