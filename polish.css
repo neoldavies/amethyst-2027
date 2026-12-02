@@ -32,7 +32,7 @@ html.dark .theme-button .sun{display:block}
 main h1,main h2,main h3{color:var(--heading)}
 .hero h1 em,.enquiry-hero h1 em{color:var(--accent-bright)}
 .contact-section :is(h1,h2,h3),.gallery-section :is(h1,h2,h3){color:var(--white)}
-@supports (-webkit-background-clip:text) or (background-clip:text){.hero h1 .fade{display:inline-block;padding-bottom:.08em;background:linear-gradient(90deg,var(--fade-from) 0%,var(--fade-from) 8%,var(--fade-to) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}}
+@supports (-webkit-background-clip:text) or (background-clip:text){.hero h1 .fade{display:inline-block;padding-bottom:.08em;background:linear-gradient(90deg,var(--fade-from) 0%,var(--fade-from) 8%,var(--fade-to) var(--reach,100%));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}}
 .trust-inner .stars,.review-rating .stars{color:var(--sage-text)}
 .eyebrow{color:var(--sage-text)}
 .gallery-section .eyebrow,.contact-section .eyebrow{color:#d5bcdf}
@@ -44,3 +44,6 @@ html.dark .trust-inner .stars,html.dark .review-rating .stars{color:#bfe0b8}
 @media (prefers-reduced-motion:no-preference){.review-slide.is-entering{animation:review-in .9s ease both}.review-slide.is-entering .qm{animation:qm-settle 2.6s ease both}}
 @keyframes review-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes qm-settle{from{color:var(--accent-bright)}to{color:var(--sage-text)}}
+@property --reach{syntax:'<percentage>';inherits:false;initial-value:100%}
+@media (prefers-reduced-motion:no-preference){.hero h1 .fade{animation:colour-breathe 9s ease-in-out infinite alternate}}
+@keyframes colour-breathe{from{--reach:100%}to{--reach:72%}}
