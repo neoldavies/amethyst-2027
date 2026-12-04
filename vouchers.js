@@ -156,7 +156,8 @@
     if (!s.from) { errs.push('Who is it from?'); bad.push('from'); }
     if (!form.elements.name.value.trim()) { errs.push('Please add your name.'); bad.push('name'); }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.elements.email.value.trim())) { errs.push('Please add a valid email address.'); bad.push('email'); }
-    if (!/^[0-9+()\s-]{7,25}$/.test(form.elements.phone.value.trim())) { errs.push('Please add a phone number we can reach you on.'); bad.push('phone'); }
+    var ph = form.elements.phone.value.trim();
+    if (ph && !/^[0-9+()\s-]{7,25}$/.test(ph)) { errs.push('That phone number does not look right. You can leave it blank.'); bad.push('phone'); }
     return { errs: errs, bad: bad };
   }
 

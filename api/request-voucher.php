@@ -82,7 +82,7 @@ try {
     if ($from === '') bad('from', 'Please tell us who it is from.');
     if ($name === '') bad('name', 'Please add your name.');
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) bad('email', 'That email address does not look right.');
-    if (!preg_match('/^[0-9+()\s-]{7,25}$/', $phone)) bad('phone', 'Please add a phone number we can reach you on.');
+    if ($phone !== '' && !preg_match('/^[0-9+()\s-]{7,25}$/', $phone)) bad('phone', 'That phone number does not look right. You can leave it blank.');
 
     $amount = null;
     $treatments = [];
@@ -164,7 +164,7 @@ try {
     $lines[] = '';
     $lines[] = "Buyer: $name";
     $lines[] = "Email: $email";
-    $lines[] = "Phone: $phone";
+    $lines[] = 'Phone: ' . ($phone !== '' ? $phone : '(not given)');
     $lines[] = 'Preferred payment: ' . ($payment === 'paypal' ? 'PayPal' : 'Bank transfer');
     $lines[] = '';
     $lines[] = 'Voucher: ' . ($type === 'amount' ? 'Monetary, ' . gbp((float) $amount) : 'Treatments');
