@@ -1,0 +1,224 @@
+/* Public gift voucher request builder. Posts to api/request-voucher.php. */
+(function () {
+  'use strict';
+  var form = document.getElementById('vb-form');
+  if (!form) return;
+
+  var V = window.AmethystVoucher;
+  var canvas = document.getElementById('vb-canvas');
+  var totalBox = document.getElementById('vb-total');
+  var errorBox = document.getElementById('vb-errors');
+  var pickerHost = document.getElementById('vb-picker');
+  var customWrap = document.getElementById('vb-custom-wrap');
+  var customInput = form.elements.customAmount;
+  var submitBtn = document.getElementById('vb-submit');
+  var panel = document.getElementById('vb-panel');
+  var done = document.getElementById('vb-done');
+  var amountPanel = document.getElementById('vb-amount-panel');
+  var treatPanel = document.getElementById('vb-treat-panel');
+
+  var treatments = []; // { id, cat, group, name, price|null }
+
+  /* ---------- Read the treatments straight from the price list so the two never drift apart ---------- */
+  function parsePrices() {
+    var n = 0, out = [];
+    document.querySelectorAll('#prices .price-category').forEach(function (cat) {
+      var catName = cat.querySelector('summary').childNodes[0].textContent.trim();
+      cat.querySelectorAll('.price-group').forEach(function (g) {
+        var groupName = g.querySelector('h4').textContent.split(':')[0].trim();
+        g.querySelectorAll('li').forEach(function (li) {
+          var base = li.querySelector('div').childNodes[0].textContent.trim();
+          var priceText = li.querySelector('strong').textContent.trim();
+          var parts = priceText.split('/').map(function (s) { return s.trim(); });
+          parts.forEach(function (p, i) {
+            var num = parseFloat(p.replace(/[^0-9.]/g, ''));
+            var suffix = parts.length === 2 ? (i === 0 ? ' (express)' : ' (full treatment)') : '';
+            out.push({ id: 't' + (n++), cat: catName, group: groupName, name: base + suffix, price: isNaN(num) ? null : num });
+          });
+        });
+      });
+    });
+    return out;
+  }
+
+  function buildPicker() {
+    treatments = parsePrices();
+    var html = '';
+    var cats = [];
+    treatments.forEach(function (t) { if (cats.indexOf(t.cat) < 0) cats.push(t.cat); });
+    cats.forEach(function (cat) {
+      html += '<details class="vb-cat"><summary>' + esc(cat) + '<span class="plus" aria-hidden="true">+</span></summary><div class="vb-cat-body">';
+      var lastGroup = '';
+      treatments.filter(function (t) { return t.cat === cat; }).forEach(function (t) {
+        if (t.group !== lastGroup) { html += '<h5>' + esc(t.group) + '</h5>'; lastGroup = t.group; }
+        html += '<label class="vb-check"><input type="checkbox" name="tr" value="' + t.id + '"><span class="vb-check-box" aria-hidden="true"></span><span class="vb-check-name">' + esc(t.name) + '</span><span class="vb-check-price">' + (t.price === null ? 'POA' : V.money(t.price)) + '</span></label>';
+      });
+      html += '</div></details>';
+    });
+    pickerHost.innerHTML = html;
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
+  }
+
+  /* ---------- Current form state ---------- */
+  function radio(name) {
+    var el = form.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : '';
+  }
+
+  function state() {
+    var type = radio('type') || 'amount';
+    var amt = radio('amount');
+    var amount = null, custom = false;
+    if (type === 'amount') {
+      if (amt === 'custom') { custom = true; amount = parseFloat(customInput.value); } else { amount = parseFloat(amt); }
+      if (!(amount > 0)) amount = null;
+    }
+    var chosen = [];
+    form.querySelectorAll('input[name="tr"]:checked').forEach(function (cb) {
+      chosen.push(treatments.filter(function (t) { return t.id === cb.value; })[0]);
+    });
+    var extra = form.elements.extra.value.trim();
+    var total = 0, poa = false;
+    if (type === 'amount') { total = amount || 0; poa = custom; }
+    else {
+      chosen.forEach(function (t) { if (t.price === null) poa = true; else total += t.price; });
+      if (extra) poa = true;
+    }
+    return {
+      type: type, amount: amount, custom: custom, chosen: chosen, extra: extra, total: total, poa: poa,
+      delivery: radio('delivery') || 'digital', style: radio('style') || 'cream',
+      to: form.elements.to.value.trim(), from: form.elements.from.value.trim(), message: form.elements.message.value.trim()
+    };
+  }
+
+  /* ---------- Preview and estimate ---------- */
+  var drawTimer = null;
+  function scheduleDraw() {
+    clearTimeout(drawTimer);
+    drawTimer = setTimeout(drawNow, 90);
+  }
+  function drawNow() {
+    var s = state();
+    V.draw(canvas, {
+      type: s.type, amount: s.amount || 0, lines: s.chosen.map(function (t) { return t.name; }), extra: s.extra,
+      to: s.to, from: s.from, message: s.message, style: s.style
+    }, { preview: true });
+  }
+
+  function renderTotal() {
+    var s = state(), h = '';
+    if (s.type === 'amount') {
+      h += '<div class="vb-total-row"><span>Voucher value</span><strong>' + (s.amount ? V.money(s.amount) : 'Choose an amount') + '</strong></div>';
+    } else {
+      s.chosen.forEach(function (t) {
+        h += '<div class="vb-total-line"><span>' + esc(t.name) + '</span><span>' + (t.price === null ? 'POA' : V.money(t.price)) + '</span></div>';
+      });
+      if (s.extra) h += '<div class="vb-total-line"><span>' + esc(s.extra) + '</span><span>POA</span></div>';
+      if (!s.chosen.length && !s.extra) h += '<p class="vb-total-empty">Choose treatments to see an estimate.</p>';
+      else h += '<div class="vb-total-row"><span>Estimated total</span><strong>' + V.money(s.total) + (s.poa ? '+' : '') + '</strong></div>';
+    }
+    if (s.poa) h += '<p class="vb-total-note">Final price confirmed by the salon.</p>';
+    totalBox.innerHTML = h;
+  }
+
+  function sync() {
+    var s = state();
+    amountPanel.hidden = s.type !== 'amount';
+    treatPanel.hidden = s.type !== 'treatments';
+    customWrap.hidden = radio('amount') !== 'custom';
+    renderTotal();
+    scheduleDraw();
+  }
+
+  /* ---------- Validation and submit ---------- */
+  function showErrors(list, firstField) {
+    errorBox.hidden = !list.length;
+    errorBox.innerHTML = list.length ? '<strong>Please check:</strong><ul>' + list.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>' : '';
+    form.querySelectorAll('[aria-invalid]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
+    if (firstField) {
+      firstField.forEach(function (name) { var el = form.elements[name]; if (el && el.setAttribute) el.setAttribute('aria-invalid', 'true'); });
+    }
+    if (list.length) { errorBox.focus(); errorBox.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+  }
+
+  function validate(s) {
+    var errs = [], bad = [];
+    if (s.type === 'amount') {
+      if (!s.amount) { errs.push('Choose an amount.'); }
+      else if (s.custom && (s.amount < 10 || s.amount > 500)) { errs.push('A custom amount needs to be between £10 and £500.'); bad.push('customAmount'); }
+    } else if (!s.chosen.length && !s.extra) {
+      errs.push('Choose at least one treatment, or tell us what you have in mind.');
+    }
+    if (!s.to) { errs.push('Who is the voucher for?'); bad.push('to'); }
+    if (!s.from) { errs.push('Who is it from?'); bad.push('from'); }
+    if (!form.elements.name.value.trim()) { errs.push('Please add your name.'); bad.push('name'); }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.elements.email.value.trim())) { errs.push('Please add a valid email address.'); bad.push('email'); }
+    if (!/^[0-9+()\s-]{7,25}$/.test(form.elements.phone.value.trim())) { errs.push('Please add a phone number we can reach you on.'); bad.push('phone'); }
+    return { errs: errs, bad: bad };
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var s = state(), v = validate(s);
+    showErrors(v.errs, v.bad);
+    if (v.errs.length) return;
+
+    var fd = new FormData();
+    fd.append('type', s.type);
+    fd.append('amount', s.amount || '');
+    fd.append('treatments', JSON.stringify(s.chosen.map(function (t) { return { name: t.name, price: t.price }; })));
+    fd.append('extra', s.extra);
+    fd.append('delivery', s.delivery);
+    fd.append('style', s.style);
+    fd.append('to', s.to);
+    fd.append('from', s.from);
+    fd.append('message', s.message);
+    fd.append('name', form.elements.name.value.trim());
+    fd.append('email', form.elements.email.value.trim());
+    fd.append('phone', form.elements.phone.value.trim());
+    fd.append('payment', radio('payment') || 'bank');
+    fd.append('company_url', form.elements.company_url.value);
+
+    submitBtn.disabled = true;
+    submitBtn.setAttribute('aria-busy', 'true');
+    var label = submitBtn.querySelector('span');
+    var original = label.textContent;
+    label.textContent = 'Sending…';
+
+    fetch(new URL('api/request-voucher.php', window.location.href), { method: 'POST', body: fd })
+      .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+      .then(function (j) {
+        if (j && j.ok) { success(j.ref, form.elements.name.value.trim()); return; }
+        showErrors([(j && j.error) || 'Sorry, that did not go through. Please call 01427 617211 and we will sort your voucher out.'], j && j.field ? [j.field] : []);
+      })
+      .catch(function () {
+        showErrors(['Sorry, we could not send that just now. Please call 01427 617211 and we will sort your voucher out.'], []);
+      })
+      .then(function () {
+        submitBtn.disabled = false; submitBtn.removeAttribute('aria-busy'); label.textContent = original;
+      });
+  });
+
+  function success(ref, name) {
+    var first = name.split(/\s+/)[0];
+    done.innerHTML = '<h4>Thank you, ' + esc(first) + '.</h4>' +
+      '<p>Your request is with us (reference <strong>' + esc(ref) + '</strong>). We’ll confirm the price, send you bank transfer or PayPal details, and issue your activated voucher once payment has arrived.</p>' +
+      '<p>If anything changes, or you’d like to talk it through, call us on <a href="tel:01427617211">01427 617211</a>.</p>';
+    done.hidden = false;
+    panel.hidden = true;
+    done.setAttribute('tabindex', '-1');
+    done.focus();
+    done.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+
+  /* ---------- Wire up ---------- */
+  buildPicker();
+  form.addEventListener('input', function (e) { if (e.target.removeAttribute) e.target.removeAttribute('aria-invalid'); });
+  form.addEventListener('input', sync);
+  form.addEventListener('change', sync);
+  sync();
+  V.ready().then(drawNow);
+})();

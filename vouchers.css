@@ -1,0 +1,100 @@
+/* Gift voucher request builder. Uses the site's own colour and font variables, so dark mode follows automatically. */
+.gift-section .vb{margin-top:90px}
+.vb-head{max-width:640px;margin-bottom:38px}
+.vb-head h3{font-size:clamp(32px,3.6vw,44px);line-height:1.15;letter-spacing:-1px;margin-bottom:14px}
+.vb-head p{font-size:14px;color:var(--muted);margin:0}
+.vb-layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:60px;align-items:start}
+.vb-side{position:sticky;top:130px;display:grid;gap:22px}
+.vb-canvas{width:100%;height:auto;aspect-ratio:1080/1560;border-radius:4px;box-shadow:10px 12px 0 #b39bbf2e;background:var(--surface)}
+.vb-total{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:20px 22px;font-size:13px}
+.vb-total-line,.vb-total-row{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid var(--line)}
+.vb-total-line span:last-child{color:var(--muted);white-space:nowrap}
+.vb-total-row{border-bottom:0;padding-top:12px;font-size:15px}
+.vb-total-row strong{font:500 22px var(--serif);color:var(--accent-deep)}
+.vb-total-note,.vb-total-empty{margin:8px 0 0;font-size:12px;color:var(--muted)}
+
+.vb-form{display:grid;gap:22px}
+.vb-step{border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:26px 28px 28px;margin:0;min-width:0}
+.vb-step legend{display:flex;align-items:center;gap:12px;font:25px var(--serif);padding:0 8px;margin-left:-8px;color:var(--ink)}
+.vb-num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--accent-deep);color:var(--paper);font:500 12px var(--sans)}
+.vb-hint{font-size:12px;color:var(--muted);margin:12px 0 0}
+.vb-field{display:grid;gap:6px;margin-top:16px}
+.vb-field label,.vb-pay-label{font-size:12px;font-weight:500;letter-spacing:.3px;color:var(--ink)}
+.vb-opt-tag{font-weight:400;color:var(--muted)}
+.vb-narrow{max-width:240px}
+.vb-row{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.vb-form input[type=text],.vb-form input[type=email],.vb-form input[type=tel],.vb-form input[type=number],.vb-form textarea{width:100%;background:var(--paper);color:var(--ink);border:1px solid #b5a6bb;border-radius:4px;padding:12px 14px;font-size:15px;line-height:1.4;min-height:48px}
+html.dark .vb-form input[type=text],html.dark .vb-form input[type=email],html.dark .vb-form input[type=tel],html.dark .vb-form input[type=number],html.dark .vb-form textarea{border-color:#6f5a78}
+.vb-form textarea,.vb-form select{font-family:inherit}
+.vb-form textarea{resize:vertical;min-height:92px}
+.vb-form input::placeholder,.vb-form textarea::placeholder{color:var(--muted);opacity:.8}
+.vb-form [aria-invalid=true]{border-color:#a2314b!important;box-shadow:0 0 0 1px #a2314b}
+.vb-money{display:flex;align-items:center;gap:8px}
+.vb-money span{font:24px var(--serif)}
+.vb-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* Segmented control, chips, option cards: real inputs stay in the page for keyboards and screen readers */
+.vb-seg,.vb-chips,.vb-styles{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.vb-seg label,.vb-chips label,.vb-styles label,.vb-opt{position:relative;cursor:pointer}
+.vb-seg input,.vb-chips input,.vb-styles input,.vb-opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.vb-seg span,.vb-chips span{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border:1px solid #b5a6bb;border-radius:4px;font-size:14px;background:var(--paper);transition:background .15s,color .15s,border-color .15s}
+html.dark .vb-seg span,html.dark .vb-chips span{border-color:#6f5a78}
+.vb-chips span{min-width:68px}
+.vb-seg input:checked+span,.vb-chips input:checked+span{background:var(--accent-deep);color:var(--paper);border-color:var(--accent-deep)}
+.vb-seg input:focus-visible+span,.vb-chips input:focus-visible+span,.vb-styles input:focus-visible~.vb-sw,.vb-opt input:focus-visible~.vb-opt-mark,.vb-check input:focus-visible+.vb-check-box{outline:3px solid var(--accent);outline-offset:3px}
+.vb-stack{display:grid;gap:10px;margin-top:18px}
+.vb-opt{display:flex;gap:14px;align-items:flex-start;padding:14px 16px 14px 46px;border:1px solid #b5a6bb;border-radius:4px;background:var(--paper)}
+html.dark .vb-opt{border-color:#6f5a78}
+.vb-opt:before{content:'';position:absolute;left:16px;top:17px;width:18px;height:18px;border:2px solid var(--accent);border-radius:50%;background:var(--paper)}
+.vb-opt:has(input:checked){border-color:var(--accent-deep);box-shadow:0 0 0 1px var(--accent-deep)}
+.vb-opt:has(input:checked):before{background:radial-gradient(circle,var(--accent-deep) 0 4px,var(--paper) 5px)}
+.vb-opt:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:3px}
+.vb-opt b{display:block;font-weight:500;font-size:14px}
+.vb-opt small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.vb-pay{grid-template-columns:1fr 1fr}
+.vb-pay-label{grid-column:1/-1}
+.vb-opt-small{padding-top:12px;padding-bottom:12px}
+.vb-opt-small:before{top:15px}
+.vb-styles label{display:grid;gap:8px;justify-items:center;font-size:12px;width:112px}
+.vb-sw{display:block;width:100%;aspect-ratio:1.5;border-radius:4px;border:2px solid transparent;box-shadow:0 0 0 1px #b5a6bb;position:relative}
+.vb-sw:after{content:'';position:absolute;inset:7px;border:1px solid currentColor;opacity:.7}
+.vb-sw-cream{background:#faf7f2;color:#50375e}
+.vb-sw-plum{background:#261c30;color:#d2aee5}
+.vb-sw-lilac{background:#e3d8e9;color:#3f2a4d}
+.vb-styles input:checked~.vb-sw{box-shadow:0 0 0 3px var(--accent-deep)}
+.vb-styles input:checked~span:last-child{font-weight:600}
+
+/* Treatment picker */
+.vb-picker{margin-top:6px;border-top:1px solid var(--line)}
+.vb-cat{border-bottom:1px solid var(--line)}
+.vb-cat summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;font:21px var(--serif);cursor:pointer}
+.vb-cat summary::-webkit-details-marker{display:none}
+.vb-cat summary .plus{margin-left:auto;font:22px var(--sans);transition:transform .2s}
+.vb-cat[open] summary .plus{transform:rotate(45deg)}
+.vb-cat-body{padding:0 0 18px}
+.vb-cat-body h5{font:600 12px var(--sans);text-transform:uppercase;letter-spacing:1.3px;color:var(--accent);margin:14px 0 4px}
+.vb-check{position:relative;display:flex;align-items:center;gap:12px;padding:10px 0;font-size:13px;cursor:pointer;border-bottom:1px solid var(--line)}
+.vb-check input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.vb-check-box{flex:none;width:20px;height:20px;border:2px solid var(--accent);border-radius:3px;background:var(--paper);position:relative}
+.vb-check input:checked+.vb-check-box{background:var(--accent-deep);border-color:var(--accent-deep)}
+.vb-check input:checked+.vb-check-box:after{content:'';position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid var(--paper);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.vb-check-name{flex:1}
+.vb-check-price{color:var(--accent);font-weight:500;white-space:nowrap}
+
+.vb-errors{border:1px solid #a2314b;background:#fbeff1;color:#6e1c30;border-radius:4px;padding:16px 20px;font-size:13px}
+html.dark .vb-errors{background:#3b1f29;color:#f5cfd7;border-color:#c9566f}
+.vb-errors ul{margin:6px 0 0;padding-left:18px}
+.vb-form>.btn{justify-self:start;min-width:230px}
+.vb-form>.btn:disabled{opacity:.6;cursor:wait;transform:none}
+.vb-done{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:36px 34px}
+.vb-done h4{font:32px var(--serif);margin-bottom:14px}
+.vb-done p{font-size:14px;color:var(--muted)}
+.vb-done a{color:var(--accent);border-bottom:1px solid currentColor}
+.vb-terms{margin-top:56px;max-width:860px}
+.vb-terms ul{margin:0;padding:0 30px 25px 0;list-style:none;display:grid;gap:12px}
+.vb-terms li{font-size:13px;color:var(--muted)}
+.vb-terms strong{color:var(--ink);font-weight:500}
+
+@media(max-width:1000px){.vb-layout{grid-template-columns:1fr;gap:34px}.vb-side{position:static;order:-1;grid-template-columns:minmax(0,320px) 1fr;align-items:start}}
+@media(max-width:600px){.gift-section .vb{margin-top:60px}.vb-side{grid-template-columns:1fr}.vb-canvas{max-width:340px;margin:0 auto}.vb-step{padding:22px 18px 24px}.vb-step legend{font-size:22px}.vb-row{grid-template-columns:1fr}.vb-seg label{flex:1 1 100%}.vb-seg span{width:100%}.vb-pay{grid-template-columns:1fr}.vb-styles{gap:8px}.vb-styles label{width:calc((100% - 16px)/3)}.vb-form>.btn{justify-self:stretch}}
+@media(prefers-reduced-motion:reduce){.vb-cat summary .plus,.vb-seg span,.vb-chips span{transition:none}}

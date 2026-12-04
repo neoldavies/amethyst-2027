@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#faf7f2">
+<title>Staff vouchers | Amethyst Nails &amp; Beauty</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('amethyst-theme');if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+<link rel="stylesheet" href="../polish.css">
+<style>
+body{padding-bottom:60px}
+.sv-bar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.sv-bar-in{max-width:1100px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.sv-bar .wordmark{font-size:30px}
+.sv-bar h1{font:20px var(--serif);color:var(--muted)}
+.sv-who{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13px}
+.sv-who select{min-height:44px;padding:8px 12px;border:1px solid #b5a6bb;border-radius:4px;background:var(--surface);color:var(--ink);font-size:15px}
+.sv-who select.need{border-color:#a2314b;box-shadow:0 0 0 1px #a2314b}
+.sv-tabs{max-width:1100px;margin:0 auto;padding:0 12px;display:flex;gap:4px;overflow-x:auto}
+.sv-tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:14px 14px 11px;font-size:14px;font-weight:500;color:var(--muted);min-height:48px;white-space:nowrap}
+.sv-tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent-deep)}
+.sv-count{display:inline-block;min-width:22px;padding:1px 7px;margin-left:6px;border-radius:11px;background:var(--accent-deep);color:var(--paper);font-size:12px;text-align:center}
+.sv-count:empty{display:none}
+main{max-width:1100px;margin:0 auto;padding:26px 20px}
+.sv-panel[hidden]{display:none}
+.sv-lead{font-size:13px;color:var(--muted);margin:0 0 18px}
+.sv-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.sv-card{display:flex;gap:10px;align-items:stretch;background:var(--surface);border:1px solid var(--line);border-radius:4px}
+.sv-req{flex:1;min-width:0;text-align:left;background:none;border:0;padding:16px 18px;display:grid;gap:4px;color:inherit}
+.sv-req:hover{background:var(--lilac)}
+.sv-req b{font:500 17px var(--sans)}
+.sv-req span{font-size:13px;color:var(--muted)}
+.sv-tag{display:inline-block;font-size:12px;font-weight:500;padding:2px 9px;border-radius:11px;background:var(--lilac);color:var(--accent-deep);margin-right:6px}
+.sv-tag.ok{background:#dcebd8;color:#2f5a2a}.sv-tag.off{background:#e9e2ea;color:#4e4352}.sv-tag.warn{background:#f6e3c8;color:#6a4310}
+html.dark .sv-tag.ok{background:#27402a;color:#bfe0b8}html.dark .sv-tag.off{background:#3a2f40;color:#d6c9db}html.dark .sv-tag.warn{background:#4a3517;color:#f0d3a2}
+.sv-small{background:none;border:0;border-left:1px solid var(--line);padding:0 16px;color:var(--muted);font-size:12px;min-width:84px}
+.sv-small:hover{color:#a2314b}
+.sv-empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:4px;font-size:14px}
+
+.sv-studio{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:36px;align-items:start}
+.sv-form{display:grid;gap:18px}
+.sv-form fieldset{border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:18px 20px 20px;margin:0;min-width:0}
+.sv-form legend{font:500 12px var(--sans);letter-spacing:1.6px;text-transform:uppercase;color:var(--accent);padding:0 6px;margin-left:-6px}
+.sv-form fieldset:disabled{opacity:.7}
+.sv-f{display:grid;gap:5px;margin-top:12px}
+.sv-f:first-of-type{margin-top:4px}
+.sv-f label,.sv-lbl{font-size:12px;font-weight:500}
+.sv-r2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.sv-form input[type=text],.sv-form input[type=email],.sv-form input[type=tel],.sv-form input[type=number],.sv-form input[type=date],.sv-form select,.sv-form textarea{width:100%;background:var(--paper);color:var(--ink);border:1px solid #b5a6bb;border-radius:4px;padding:11px 13px;font-size:16px;min-height:48px}
+.sv-form textarea,.sv-form select{font-family:inherit}
+.sv-form textarea{min-height:92px;resize:vertical}
+.sv-seg{display:flex;gap:8px;flex-wrap:wrap}
+.sv-seg label{position:relative;flex:1 1 120px}
+.sv-seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.sv-seg span{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid #b5a6bb;border-radius:4px;background:var(--paper);font-size:14px;padding:8px 10px;text-align:center}
+.sv-seg input:checked+span{background:var(--accent-deep);color:var(--paper);border-color:var(--accent-deep)}
+.sv-seg input:focus-visible+span{outline:3px solid var(--accent);outline-offset:3px}
+.sv-info{background:var(--lilac);border-radius:4px;padding:14px 16px;font-size:13px;line-height:1.6}
+.sv-info b{font-weight:500}
+.sv-info ul{margin:6px 0 0;padding-left:18px}
+.sv-hint{font-size:12px;color:var(--muted);margin:4px 0 0}
+.sv-linkbtn{background:none;border:0;padding:6px 0;color:var(--accent);border-bottom:1px solid currentColor;font-size:13px;justify-self:start}
+.sv-out{position:sticky;top:150px;display:grid;gap:14px}
+.sv-canvas{width:100%;max-width:380px;height:auto;aspect-ratio:1080/1560;border-radius:4px;box-shadow:8px 10px 0 #b39bbf2e;background:var(--surface)}
+.sv-actions{display:grid;gap:10px}
+.sv-actions .btn{width:100%;gap:12px}
+.sv-actions .btn[disabled]{opacity:.5;cursor:not-allowed;transform:none}
+.sv-deliver{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:16px 18px;display:grid;gap:10px}
+.sv-code{font:700 30px var(--sans);letter-spacing:5px;color:var(--accent-deep)}
+.sv-status{font-size:13px;color:var(--muted)}
+
+.sv-reg-top{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.sv-reg-top input{flex:1 1 240px;min-height:48px;border:1px solid #b5a6bb;border-radius:4px;background:var(--surface);color:var(--ink);padding:10px 14px;font-size:16px}
+.sv-reg-top .btn{min-height:48px;padding:10px 18px}
+.sv-reg{display:grid;gap:10px;padding:16px 18px}
+.sv-reg-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sv-reg-head .sv-code{font-size:22px;letter-spacing:3px}
+.sv-reg-meta{font-size:13px;color:var(--muted);line-height:1.6}
+.sv-reg-meta b{color:var(--ink);font-weight:500}
+.sv-reg .btn{justify-self:start;min-height:44px;padding:8px 18px}
+.sv-toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:min(92vw,520px);background:var(--ink);color:var(--paper);padding:13px 20px;border-radius:4px;font-size:14px;z-index:50;box-shadow:0 8px 28px #0003}
+.sv-toast.err{background:#a2314b;color:#fff}
+.sv-toast[hidden]{display:none}
+@media(max-width:900px){.sv-studio{grid-template-columns:1fr}.sv-out{position:static}.sv-canvas{max-width:340px;margin:0 auto}}
+@media(max-width:520px){.sv-r2{grid-template-columns:1fr}.sv-who{margin-left:0;width:100%}.sv-who select{flex:1}.sv-small{min-width:70px;padding:0 10px}}
+</style>
+</head>
+<body>
+<header class="sv-bar">
+  <div class="sv-bar-in">
+    <span class="wordmark">amethyst</span>
+    <h1>Staff vouchers</h1>
+    <div class="sv-who"><label for="who">Issued by</label>
+      <select id="who"><option value="">Choose…</option><option>Roz</option><option>Lindsay</option><option>Sorcha</option></select>
+    </div>
+  </div>
+  <div class="sv-tabs" role="tablist" aria-label="Voucher sections">
+    <button type="button" role="tab" id="tab-req" aria-controls="p-req" aria-selected="true" data-tab="req">Requests<span class="sv-count" id="req-count"></span></button>
+    <button type="button" role="tab" id="tab-studio" aria-controls="p-studio" aria-selected="false" data-tab="studio">Walk-in / phone</button>
+    <button type="button" role="tab" id="tab-reg" aria-controls="p-reg" aria-selected="false" data-tab="reg">Register</button>
+  </div>
+</header>
+
+<main>
+  <!-- Requests -->
+  <section class="sv-panel" id="p-req" role="tabpanel" aria-labelledby="tab-req">
+    <p class="sv-lead">Requests from the website. Tap one to check the wording and confirm the price.</p>
+    <ul class="sv-list" id="req-list"></ul>
+  </section>
+
+  <!-- Studio -->
+  <section class="sv-panel" id="p-studio" role="tabpanel" aria-labelledby="tab-studio" hidden>
+    <div class="sv-studio">
+      <div class="sv-form" id="studio-form">
+        <div class="sv-info" id="s-banner">New voucher for a walk-in or phone customer.</div>
+        <fieldset id="s-fs-a"><legend>Voucher</legend>
+          <div class="sv-seg" role="radiogroup" aria-label="Voucher type">
+            <label><input type="radio" name="stype" value="amount" checked><span>Monetary amount</span></label>
+            <label><input type="radio" name="stype" value="treatments"><span>Treatments</span></label>
+          </div>
+          <div id="s-amount-wrap" class="sv-f"><label for="s-amount">Amount (£)</label><input id="s-amount" type="number" inputmode="decimal" min="1" max="1000" step="0.01" placeholder="50"></div>
+          <div id="s-treat-wrap" hidden>
+            <div class="sv-f"><label for="s-treat">Treatments on the voucher (one per line, no prices)</label><textarea id="s-treat" rows="5" placeholder="Gel Manicure&#10;Luxury Pedicure"></textarea></div>
+            <div class="sv-f"><label for="s-extra">Extra / nail art (optional)</label><input id="s-extra" type="text" maxlength="200"></div>
+            <div class="sv-f"><label for="s-price">Confirmed price (£)</label><input id="s-price" type="number" inputmode="decimal" min="1" max="2000" step="0.01" placeholder="e.g. 63"></div>
+          </div>
+          <div class="sv-f"><span class="sv-lbl">Style</span>
+            <div class="sv-seg" role="radiogroup" aria-label="Style">
+              <label><input type="radio" name="sstyle" value="cream" checked><span>Classic Cream</span></label>
+              <label><input type="radio" name="sstyle" value="plum"><span>Midnight Plum</span></label>
+              <label><input type="radio" name="sstyle" value="lilac"><span>Soft Lilac</span></label>
+            </div>
+          </div>
+        </fieldset>
+        <fieldset id="s-fs-b"><legend>Gift</legend>
+          <div class="sv-r2">
+            <div class="sv-f"><label for="s-to">To</label><input id="s-to" type="text" maxlength="60" autocomplete="off"></div>
+            <div class="sv-f"><label for="s-from">From</label><input id="s-from" type="text" maxlength="60" autocomplete="off"></div>
+          </div>
+          <div class="sv-f"><label for="s-message">Message (optional)</label><textarea id="s-message" rows="3" maxlength="200"></textarea></div>
+        </fieldset>
+        <fieldset id="s-fs-c"><legend>Buyer</legend>
+          <div class="sv-f"><label for="s-bname">Name</label><input id="s-bname" type="text" maxlength="80" autocomplete="off"></div>
+          <div class="sv-r2">
+            <div class="sv-f"><label for="s-bemail">Email</label><input id="s-bemail" type="email" maxlength="120" autocomplete="off"></div>
+            <div class="sv-f"><label for="s-bphone">Phone</label><input id="s-bphone" type="tel" maxlength="25" autocomplete="off"></div>
+          </div>
+          <div class="sv-r2">
+            <div class="sv-f"><label for="s-delivery">Delivery</label><select id="s-delivery"><option value="digital">Digital phone voucher</option><option value="printed">Printed card (collect)</option></select></div>
+            <div class="sv-f"><label for="s-payment">Paying by</label><select id="s-payment"><option value="bank">Bank transfer</option><option value="paypal">PayPal</option></select></div>
+          </div>
+          <div class="sv-f"><button type="button" class="sv-linkbtn" id="s-copy">Copy payment reply to buyer</button><p class="sv-hint" id="s-copy-hint"></p></div>
+        </fieldset>
+        <fieldset id="s-fs-d"><legend>Expiry</legend>
+          <div class="sv-f"><label for="s-expiry">Valid until</label><input id="s-expiry" type="date"></div>
+          <div class="sv-f"><button type="button" class="sv-linkbtn" id="s-xmas">Set to 31 Dec next year (Christmas gifts)</button><p class="sv-hint">Defaults to 12 months from today. Vouchers issued in December default to 31 December next year.</p></div>
+        </fieldset>
+      </div>
+
+      <div class="sv-out">
+        <canvas id="s-canvas" class="sv-canvas" width="1080" height="1560" role="img" aria-label="Voucher preview"></canvas>
+        <div class="sv-actions">
+          <button type="button" class="btn" id="s-issue"><span>Activate &amp; issue (once paid)</span></button>
+        </div>
+        <div class="sv-deliver" id="s-deliver" hidden>
+          <div class="sv-code" id="s-code"></div>
+          <div class="sv-status" id="s-status"></div>
+          <button type="button" class="btn" id="s-email"><span>Email active voucher to buyer</span></button>
+          <button type="button" class="btn outline" id="s-share"><span>Share / save PNG</span></button>
+          <button type="button" class="sv-linkbtn" id="s-new">Start a new voucher</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Register -->
+  <section class="sv-panel" id="p-reg" role="tabpanel" aria-labelledby="tab-reg" hidden>
+    <div class="sv-reg-top">
+      <input id="reg-search" type="search" placeholder="Search code, recipient or buyer" aria-label="Search the register" autocomplete="off">
+      <button type="button" class="btn outline" id="reg-csv">Export CSV</button>
+    </div>
+    <p class="sv-lead" id="reg-sum"></p>
+    <ul class="sv-list" id="reg-list"></ul>
+  </section>
+</main>
+<div class="sv-toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="../voucher-card.js"></script>
+<script>
+(function () {
+  'use strict';
+  var V = window.AmethystVoucher;
+  var API = new URL('api.php', window.location.href);
+  var cfg = { paypal: '' };
+  var vouchers = [];
+  var cur = null;          // the saved record loaded in the studio (null = brand new walk-in)
+  var prepared = null;     // { key, blob, file, dataUrl } for the current code
+  var locked = false;      // true once the voucher is active
+  var $ = function (id) { return document.getElementById(id); };
+  var WHO_KEY = 'amethyst-staff-name';
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  function call(action, body) {
+    var url = new URL(API); url.searchParams.set('action', action);
+    var opt = { headers: { 'X-Requested-With': 'amethyst-staff' }, credentials: 'same-origin' };
+    if (body) { opt.method = 'POST'; opt.headers['Content-Type'] = 'application/json'; opt.body = JSON.stringify(body); }
+    return fetch(url, opt).then(function (r) {
+      return r.json().catch(function () { return { ok: false, error: 'Unexpected reply from the server.' }; });
+    }).then(function (j) { if (!j.ok) { throw new Error(j.error || 'Something went wrong.'); } return j; });
+  }
+
+  var toastTimer;
+  function toast(msg, isErr) {
+    var t = $('toast'); t.textContent = msg; t.className = 'sv-toast' + (isErr ? ' err' : ''); t.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.hidden = true; }, isErr ? 7000 : 4500);
+  }
+
+  /* ---------- Dates and money ---------- */
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function today() { return ymd(new Date()); }
+  // 12 months from today, except December issues run to 31 December the following year.
+  function defaultExpiry(d) {
+    d = d || new Date();
+    var y = d.getFullYear(), m = d.getMonth();
+    if (m === 11) return (y + 1) + '-12-31';
+    var e = new Date(y + 1, m, d.getDate());
+    if (e.getMonth() !== m) e.setDate(0);
+    return ymd(e);
+  }
+  function shortDate(iso) { var d = new Date(iso); return isNaN(d) ? '' : new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).format(d); }
+  function priceText(n) { n = Number(n); return Math.round(n) === n ? String(n) : n.toFixed(2); }
+
+  /* ---------- Who is using it ---------- */
+  var who = $('who');
+  try { var saved = localStorage.getItem(WHO_KEY); if (saved) who.value = saved; } catch (e) {}
+  who.addEventListener('change', function () { try { localStorage.setItem(WHO_KEY, who.value); } catch (e) {} who.classList.remove('need'); });
+  function needWho() {
+    if (who.value) return who.value;
+    who.classList.add('need'); who.focus();
+    toast('Choose who you are in the "Issued by" box first.', true);
+    return '';
+  }
+
+  /* ---------- Tabs ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.sv-tabs button'));
+  function showTab(name) {
+    tabs.forEach(function (b) {
+      var on = b.dataset.tab === name;
+      b.setAttribute('aria-selected', String(on));
+      $('p-' + b.dataset.tab).hidden = !on;
+    });
+    if (name === 'studio') drawStudio();
+  }
+  tabs.forEach(function (b) { b.addEventListener('click', function () { showTab(b.dataset.tab); }); });
+  document.querySelector('.sv-tabs').addEventListener('keydown', function (e) {
+    var i = tabs.indexOf(document.activeElement);
+    if (i < 0 || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+    var n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+    n.focus(); showTab(n.dataset.tab);
+  });
+
+  /* ---------- Loading and lists ---------- */
+  function load() {
+    return call('list').then(function (j) { vouchers = j.vouchers || []; renderRequests(); renderRegister(); }).catch(function (e) { toast(e.message, true); });
+  }
+
+  function summary(v) {
+    if (v.type === 'amount') return V.money(v.amount);
+    var n = (v.treatments || []).length + (v.extra ? 1 : 0);
+    return n + ' treatment' + (n === 1 ? '' : 's');
+  }
+
+  function renderRequests() {
+    var list = vouchers.filter(function (v) { return v.status === 'pending'; });
+    $('req-count').textContent = list.length ? String(list.length) : '';
+    if (!list.length) { $('req-list').innerHTML = '<li class="sv-empty">No open requests. New ones from the website appear here.</li>'; return; }
+    $('req-list').innerHTML = list.map(function (v) {
+      var b = v.buyer || {};
+      var est = v.estimatedTotal != null ? 'Estimate ' + V.money(v.estimatedTotal) + (v.poa ? '+' : '') : '';
+      return '<li class="sv-card"><button type="button" class="sv-req" data-open="' + esc(v.id) + '">' +
+        '<b>' + esc(summary(v)) + ' for ' + esc(v.to || 'someone') + '</b>' +
+        '<span>' + esc(b.name || 'Walk-in') + (b.phone ? ' · ' + esc(b.phone) : '') + '</span>' +
+        '<span>' + (v.source === 'walkin' ? '<span class="sv-tag warn">Walk-in draft</span>' : '<span class="sv-tag">Website</span>') +
+        (v.code ? '<span class="sv-tag ok">Code ' + esc(v.code) + '</span>' : '') +
+        esc(shortDate(v.created)) + (est ? ' · ' + esc(est) : '') + ' · ' + (v.delivery === 'printed' ? 'Printed card' : 'Digital') + '</span></button>' +
+        '<button type="button" class="sv-small" data-dismiss="' + esc(v.id) + '">Dismiss</button></li>';
+    }).join('');
+  }
+
+  function renderRegister() {
+    var q = $('reg-search').value.trim().toLowerCase();
+    var all = vouchers.filter(function (v) { return v.status === 'active' || v.status === 'redeemed'; });
+    var act = all.filter(function (v) { return v.status === 'active'; }).length;
+    $('reg-sum').textContent = act + ' active, ' + (all.length - act) + ' redeemed.';
+    var list = all.filter(function (v) {
+      if (!q) return true;
+      var hay = [v.code, v.to, v.from, v.buyer && v.buyer.name, v.buyer && v.buyer.email, v.buyer && v.buyer.phone].join(' ').toLowerCase();
+      return hay.indexOf(q) >= 0;
+    });
+    list.sort(function (a, b) { return (b.status === 'active') - (a.status === 'active') || String(b.issuedAt).localeCompare(String(a.issuedAt)); });
+    if (!list.length) { $('reg-list').innerHTML = '<li class="sv-empty">' + (all.length ? 'Nothing matches that search.' : 'No issued vouchers yet.') + '</li>'; return; }
+    var t = today();
+    $('reg-list').innerHTML = list.map(function (v) {
+      var b = v.buyer || {}, expired = v.status === 'active' && v.expiry < t;
+      var tag = v.status === 'redeemed' ? '<span class="sv-tag off">Redeemed</span>' : (expired ? '<span class="sv-tag warn">Expired</span>' : '<span class="sv-tag ok">Active</span>');
+      var what = v.type === 'amount' ? V.money(v.amount) : (v.treatments || []).map(function (x) { return x.name; }).concat(v.extra ? [v.extra] : []).join(', ');
+      return '<li class="sv-card sv-reg"><div class="sv-reg-head"><span class="sv-code">' + esc(v.code) + '</span>' + tag + '</div>' +
+        '<div class="sv-reg-meta"><b>' + esc(what) + '</b> · paid ' + esc(V.money(v.confirmedPrice)) + '<br>' +
+        'For ' + esc(v.to || '?') + ' from ' + esc(v.from || '?') + ' · buyer ' + esc(b.name || '?') + (b.phone ? ' (' + esc(b.phone) + ')' : '') + '<br>' +
+        'Issued ' + esc(shortDate(v.issuedAt)) + ' by ' + esc(v.issuedBy || '?') + ' · expires ' + esc(shortDate(v.expiry + 'T12:00:00')) +
+        (v.status === 'redeemed' ? '<br>Redeemed ' + esc(shortDate(v.redeemedAt)) + ' by ' + esc(v.redeemedBy || '?') : '') + '</div>' +
+        (v.status === 'active' ? '<button type="button" class="btn" data-redeem="' + esc(v.id) + '" data-code="' + esc(v.code) + '" data-expired="' + (expired ? '1' : '') + '">Mark redeemed</button>' : '') + '</li>';
+    }).join('');
+  }
+
+  $('req-list').addEventListener('click', function (e) {
+    var open = e.target.closest('[data-open]'), dis = e.target.closest('[data-dismiss]');
+    if (open) { var v = vouchers.filter(function (x) { return x.id === open.dataset.open; })[0]; if (v) loadIntoStudio(v); }
+    if (dis) {
+      if (!window.confirm('Dismiss this request? It will be removed from the queue.')) return;
+      call('dismiss', { id: dis.dataset.dismiss }).then(load).then(function () { toast('Request dismissed.'); }).catch(function (err) { toast(err.message, true); });
+    }
+  });
+
+  $('reg-search').addEventListener('input', renderRegister);
+  $('reg-list').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-redeem]'); if (!b) return;
+    var by = needWho(); if (!by) return;
+    var msg = 'Mark ' + b.dataset.code + ' as redeemed by ' + by + '? This cannot be undone.' + (b.dataset.expired ? '\n\nThis voucher has EXPIRED.' : '');
+    if (!window.confirm(msg)) return;
+    b.disabled = true;
+    call('redeem', { id: b.dataset.redeem, by: by }).then(load).then(function () { toast(b.dataset.code + ' marked redeemed.'); })
+      .catch(function (err) { toast(err.message, true); load(); });
+  });
+
+  $('reg-csv').addEventListener('click', function () {
+    var url = new URL(API); url.searchParams.set('action', 'csv');
+    fetch(url, { headers: { 'X-Requested-With': 'amethyst-staff' }, credentials: 'same-origin' })
+      .then(function (r) { if (!r.ok) throw new Error('Could not export.'); return r.blob(); })
+      .then(function (blob) { download(blob, 'amethyst-vouchers-' + today() + '.csv'); })
+      .catch(function (err) { toast(err.message, true); });
+  });
+
+  function download(blob, name) {
+    var a = document.createElement('a'), u = URL.createObjectURL(blob);
+    a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+  }
+
+  /* ---------- Studio ---------- */
+  function radio(name) { var el = document.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : ''; }
+  function setRadio(name, val) { var el = document.querySelector('input[name="' + name + '"][value="' + val + '"]'); if (el) el.checked = true; }
+
+  function readStudio() {
+    var type = radio('stype') || 'amount';
+    var amount = parseFloat($('s-amount').value);
+    var lines = $('s-treat').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+    var price = type === 'amount' ? amount : parseFloat($('s-price').value);
+    return {
+      id: cur ? cur.id : '',
+      type: type, amount: type === 'amount' ? amount : null,
+      treatments: type === 'treatments' ? lines : [], extra: type === 'treatments' ? $('s-extra').value.trim() : '',
+      style: radio('sstyle') || 'cream', delivery: $('s-delivery').value, payment: $('s-payment').value,
+      to: $('s-to').value.trim(), from: $('s-from').value.trim(), message: $('s-message').value.trim(),
+      buyer: { name: $('s-bname').value.trim(), email: $('s-bemail').value.trim(), phone: $('s-bphone').value.trim() },
+      confirmedPrice: price, expiry: $('s-expiry').value
+    };
+  }
+  function keyOf(d) { var c = JSON.parse(JSON.stringify(d)); delete c.id; return JSON.stringify(c); }
+
+  function drawStudio() {
+    var d = readStudio();
+    V.draw($('s-canvas'), {
+      type: d.type, amount: d.amount || 0, lines: d.treatments, extra: d.extra, to: d.to, from: d.from, message: d.message,
+      style: d.style, code: cur && cur.code ? cur.code : '', expiry: d.expiry
+    });
+  }
+
+  function syncStudio() {
+    var type = radio('stype');
+    $('s-amount-wrap').hidden = type !== 'amount';
+    $('s-treat-wrap').hidden = type !== 'treatments';
+    if (prepared && prepared.key !== keyOf(readStudio())) {
+      prepared = null;
+      $('s-status').textContent = 'You have changed the voucher. Press "Update voucher" before sending it.';
+      $('s-email').disabled = true; $('s-share').disabled = true;
+      $('s-issue').firstElementChild.textContent = 'Update voucher';
+    }
+    drawStudio();
+    updateCopyHint();
+  }
+  ['s-fs-a', 's-fs-b', 's-fs-c', 's-fs-d'].forEach(function (id) { $(id).addEventListener('input', syncStudio); $(id).addEventListener('change', syncStudio); });
+
+  function resetStudio(v) {
+    cur = v && v.id ? v : null; prepared = null; locked = false;
+    ['s-fs-a', 's-fs-b', 's-fs-c', 's-fs-d'].forEach(function (id) { $(id).disabled = false; });
+    $('s-issue').disabled = false;
+    v = v || {};
+    setRadio('stype', v.type || 'amount');
+    $('s-amount').value = v.type === 'amount' && v.amount ? v.amount : '';
+    $('s-treat').value = (v.treatments || []).map(function (t) { return t.name; }).join('\n');
+    $('s-extra').value = v.extra || '';
+    $('s-price').value = v.type === 'treatments' && v.confirmedPrice ? v.confirmedPrice : (v.estimatedTotal && v.type === 'treatments' ? v.estimatedTotal : '');
+    setRadio('sstyle', v.style || 'cream');
+    $('s-delivery').value = v.delivery || 'digital';
+    $('s-payment').value = v.payment || 'bank';
+    $('s-to').value = v.to || ''; $('s-from').value = v.from || ''; $('s-message').value = v.message || '';
+    var b = v.buyer || {};
+    $('s-bname').value = b.name || ''; $('s-bemail').value = b.email || ''; $('s-bphone').value = b.phone || '';
+    $('s-expiry').value = v.expiry || defaultExpiry();
+    $('s-deliver').hidden = !(cur && cur.code);
+    $('s-issue').firstElementChild.textContent = cur && cur.code ? 'Update voucher' : 'Activate & issue (once paid)';
+    $('s-email').disabled = true; $('s-share').disabled = true;
+    $('s-code').textContent = cur && cur.code ? cur.code : '';
+    $('s-status').textContent = cur && cur.code ? 'Code reserved. Press "Update voucher" to make the image, then send it.' : '';
+    banner();
+    syncStudio();
+  }
+
+  function banner() {
+    var b = $('s-banner');
+    if (!cur) { b.innerHTML = 'New voucher for a walk-in or phone customer.'; return; }
+    var h = '<b>' + (cur.source === 'walkin' ? 'Walk-in draft' : 'Website request') + '</b> from ' + esc((cur.buyer && cur.buyer.name) || 'a customer') + ', ' + esc(shortDate(cur.created)) + '.';
+    if (cur.source !== 'walkin') {
+      h += '<br>Delivery: ' + (cur.delivery === 'printed' ? 'printed card' : 'digital') + '. Wants to pay by ' + (cur.payment === 'paypal' ? 'PayPal' : 'bank transfer') + '.';
+      if (cur.estimatedTotal != null) h += '<br>Customer’s estimate: <b>' + V.money(cur.estimatedTotal) + (cur.poa ? '+' : '') + '</b>' + (cur.poa ? ' (some items POA or a custom amount, so confirm the price).' : '.');
+      if (cur.type === 'treatments' && (cur.treatments || []).length) {
+        h += '<ul>' + cur.treatments.map(function (t) { return '<li>' + esc(t.name) + ' (' + (t.price == null ? 'POA' : V.money(t.price)) + ')</li>'; }).join('') + '</ul>';
+      }
+    }
+    b.innerHTML = h;
+  }
+
+  function loadIntoStudio(v) {
+    resetStudio(v);
+    if (v.status !== 'pending') locked = true;
+    showTab('studio');
+    window.scrollTo({ top: 0 });
+  }
+
+  $('s-new').addEventListener('click', function () { resetStudio(null); window.scrollTo({ top: 0 }); });
+  $('s-xmas').addEventListener('click', function () { $('s-expiry').value = (new Date().getFullYear() + 1) + '-12-31'; syncStudio(); });
+
+  /* Payment reply helper */
+  function paymentReply() {
+    var d = readStudio();
+    var price = d.confirmedPrice;
+    if (!(price > 0)) return { error: 'Enter the price first.' };
+    var first = (d.buyer.name || '').split(/\s+/)[0];
+    var how;
+    if (d.payment === 'paypal') {
+      how = cfg.paypal ? 'You can pay by PayPal here: https://paypal.me/' + cfg.paypal + '/' + priceText(price) + 'GBP' : 'You can pay by PayPal: [add the PayPal.Me link here]';
+    } else {
+      how = 'You can pay by bank transfer: [add bank details here]. Please use your name as the reference.';
+    }
+    var sign = who.value ? who.value + ' at Amethyst Nails & Beauty' : 'Amethyst Nails & Beauty';
+    return { text: 'Hi' + (first ? ' ' + first : '') + ', thank you for your gift voucher request. The total is £' + priceText(price) + '. ' + how +
+      ' As soon as it arrives we’ll send over the activated voucher.\n\nThanks,\n' + sign };
+  }
+  function updateCopyHint() {
+    var r = paymentReply();
+    $('s-copy-hint').textContent = r.error ? r.error : (radio('stype') === 'amount' ? 'Uses the amount above.' : 'Uses the confirmed price.');
+    if (radio('stype') === 'treatments' && !(parseFloat($('s-price').value) > 0)) $('s-copy-hint').textContent = 'Enter the confirmed price first.';
+  }
+  $('s-copy').addEventListener('click', function () {
+    var r = paymentReply();
+    if (r.error) { toast(r.error, true); return; }
+    function ok() { toast('Payment reply copied. Paste it into your message to the buyer.'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(r.text).then(ok, function () { fallbackCopy(r.text) ? ok() : toast('Could not copy. Long-press to copy from the box.', true); });
+    } else if (fallbackCopy(r.text)) { ok(); } else { toast('Could not copy on this device.', true); }
+  });
+  function fallbackCopy(text) {
+    var t = document.createElement('textarea'); t.value = text; t.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(t); t.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} t.remove(); return ok;
+  }
+
+  /* Activate & issue: saves the details, reserves the unique code and makes the final PNG */
+  function canvasToBlob(cv) { return new Promise(function (res) { cv.toBlob(res, 'image/png'); }); }
+  function blobToDataUrl(b) { return new Promise(function (res, rej) { var r = new FileReader(); r.onload = function () { res(r.result); }; r.onerror = rej; r.readAsDataURL(b); }); }
+
+  $('s-issue').addEventListener('click', function () {
+    if (locked) { toast('This voucher is already active.', true); return; }
+    var by = needWho(); if (!by) return;
+    var d = readStudio();
+    var btn = $('s-issue'); btn.disabled = true;
+    call('reserve', d).then(function (j) {
+      cur = j.voucher; d.id = cur.id;
+      return V.ready().then(function () {
+        V.draw($('s-canvas'), { type: cur.type, amount: cur.amount || 0, lines: (cur.treatments || []).map(function (t) { return t.name; }), extra: cur.extra, to: cur.to, from: cur.from, message: cur.message, style: cur.style, code: cur.code, expiry: cur.expiry });
+        return canvasToBlob($('s-canvas'));
+      });
+    }).then(function (blob) {
+      return blobToDataUrl(blob).then(function (url) {
+        prepared = { key: keyOf(readStudio()), blob: blob, dataUrl: url, file: new File([blob], 'Amethyst-gift-voucher-' + cur.code + '.png', { type: 'image/png' }) };
+        $('s-code').textContent = cur.code;
+        $('s-deliver').hidden = false;
+        $('s-status').textContent = 'Code reserved. The voucher becomes active when you send it.';
+        $('s-email').disabled = false; $('s-share').disabled = false;
+        btn.firstElementChild.textContent = 'Update voucher';
+        banner(); load();
+        toast('Code ' + cur.code + ' ready. Now send it to the buyer.');
+      });
+    }).catch(function (err) { toast(err.message, true); }).then(function () { btn.disabled = false; });
+  });
+
+  function afterDeliver(j, msg) {
+    cur = j.voucher; locked = true;
+    ['s-fs-a', 's-fs-b', 's-fs-c', 's-fs-d'].forEach(function (id) { $(id).disabled = true; });
+    $('s-status').textContent = 'ACTIVE. Issued by ' + (cur.issuedBy || who.value) + '. Recorded in the register.';
+    $('s-issue').disabled = true;
+    toast(msg);
+    load();
+  }
+
+  $('s-email').addEventListener('click', function () {
+    var by = needWho(); if (!by) return;
+    if (!prepared) { toast('Press "Update voucher" first.', true); return; }
+    if (!window.confirm('Email the active voucher to ' + (readStudio().buyer.email || 'the buyer') + ' and mark it active?')) return;
+    var btn = $('s-email'); btn.disabled = true;
+    call('deliver', { id: cur.id, method: 'email', by: by, png: prepared.dataUrl })
+      .then(function (j) { afterDeliver(j, 'Emailed to the buyer and copied to the salon inbox. Voucher is active.'); })
+      .catch(function (err) { toast(err.message, true); })
+      .then(function () { btn.disabled = !prepared; });
+  });
+
+  $('s-share').addEventListener('click', function () {
+    var by = needWho(); if (!by) return;
+    if (!prepared) { toast('Press "Update voucher" first.', true); return; }
+    var p = prepared;
+    function record() {
+      var btn = $('s-share'); btn.disabled = true;
+      return call('deliver', { id: cur.id, method: 'share', by: by, png: p.dataUrl })
+        .then(function (j) { afterDeliver(j, j.emailed ? 'Voucher is active. A copy was emailed to the salon inbox.' : 'Voucher is active, but the copy email to the salon did not send.'); })
+        .catch(function (err) { toast(err.message, true); })
+        .then(function () { btn.disabled = !prepared; });
+    }
+    // navigator.share must be called straight from the tap, so the image is already prepared.
+    if (navigator.canShare && navigator.canShare({ files: [p.file] })) {
+      navigator.share({ files: [p.file], title: 'Amethyst gift voucher', text: 'Your Amethyst Nails & Beauty gift voucher. Code ' + cur.code }).then(record, function (err) {
+        if (err && err.name === 'AbortError') toast('Sharing cancelled. The voucher has not been marked active.', true);
+        else { download(p.blob, p.file.name); record(); }
+      });
+    } else {
+      download(p.blob, p.file.name);
+      record();
+    }
+  });
+
+  /* ---------- Start up ---------- */
+  fetch(new URL('api.php?action=config', window.location.href), { headers: { 'X-Requested-With': 'amethyst-staff' }, credentials: 'same-origin' })
+    .then(function (r) { return r.json(); }).then(function (j) { if (j && j.ok) cfg.paypal = j.paypal || ''; updateCopyHint(); }).catch(function () {});
+  resetStudio(null);
+  load();
+  V.ready().then(drawStudio);
+  setInterval(function () { if (!document.hidden) load(); }, 30000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) load(); });
+})();
+</script>
+</body>
+</html>
