@@ -87,9 +87,9 @@ function studio_fields(array $in): array
     if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
         throw new RuntimeException('The buyer email address does not look right.');
     }
-    $phone = clean_text($in['buyer']['phone'] ?? '', 25);
-    if ($phone !== '' && !preg_match('/^[0-9+()\s-]{7,25}$/', $phone)) {
-        throw new RuntimeException('The buyer phone number does not look right.');
+    $phone = normalise_phone(clean_text($in['buyer']['phone'] ?? '', 25));
+    if ($phone === null) {
+        throw new RuntimeException('The buyer phone number does not look right. Add the country code if it is not a UK number.');
     }
     return [
         'type' => $type,

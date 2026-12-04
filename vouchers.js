@@ -157,7 +157,7 @@
     if (!form.elements.name.value.trim()) { errs.push('Please add your name.'); bad.push('name'); }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.elements.email.value.trim())) { errs.push('Please add a valid email address.'); bad.push('email'); }
     var ph = form.elements.phone.value.trim();
-    if (ph && !/^[0-9+()\s-]{7,25}$/.test(ph)) { errs.push('That phone number does not look right. You can leave it blank.'); bad.push('phone'); }
+    if (ph && !/^[0-9+()\s-]{7,25}$/.test(ph)) { errs.push('That phone number does not look right. Add the country code if it is not a UK number, or leave it blank.'); bad.push('phone'); }
     return { errs: errs, bad: bad };
   }
 

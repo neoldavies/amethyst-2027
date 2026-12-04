@@ -42,6 +42,37 @@ function terms_full_text(): string
     return implode("\n\n", $out);
 }
 
+/**
+ * Tidy a phone number to international form with no spaces: 07700 900123 becomes +447700900123.
+ * Numbers starting + or 00 are treated as foreign and kept. Returns null if it cannot be a phone number.
+ */
+function normalise_phone(string $raw): ?string
+{
+    $raw = trim($raw);
+    if ($raw === '') {
+        return '';
+    }
+    if (!preg_match('/^[0-9+()\s.-]{7,25}$/', $raw)) {
+        return null;
+    }
+    $n = preg_replace('/[^0-9+]/', '', $raw) ?? '';
+    if (str_starts_with($n, '00')) {
+        $n = '+' . substr($n, 2);
+    } elseif (str_starts_with($n, '+')) {
+        $n = '+' . str_replace('+', '', $n);
+    } elseif (str_starts_with($n, '0')) {
+        $n = '+44' . substr($n, 1);
+    } elseif (str_starts_with($n, '44') && strlen($n) >= 12) {
+        $n = '+' . $n;
+    } else {
+        return null;
+    }
+    if (str_starts_with($n, '+440')) {        // +44 (0)7700... typed with the trunk zero
+        $n = '+44' . substr($n, 4);
+    }
+    return preg_match('/^\+[1-9][0-9]{7,14}$/', $n) ? $n : null;
+}
+
 function gbp(float $n): string
 {
     return '£' . number_format($n, floor($n) == $n ? 0 : 2);

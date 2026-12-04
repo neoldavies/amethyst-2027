@@ -82,7 +82,9 @@ try {
     if ($from === '') bad('from', 'Please tell us who it is from.');
     if ($name === '') bad('name', 'Please add your name.');
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) bad('email', 'That email address does not look right.');
-    if ($phone !== '' && !preg_match('/^[0-9+()\s-]{7,25}$/', $phone)) bad('phone', 'That phone number does not look right. You can leave it blank.');
+    $phoneNorm = normalise_phone($phone);
+    if ($phoneNorm === null) bad('phone', 'That phone number does not look right. Add the country code if it is not a UK number, or leave it blank.');
+    $phone = $phoneNorm;
 
     $amount = null;
     $treatments = [];
