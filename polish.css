@@ -52,3 +52,15 @@ html.dark .trust-inner .stars,html.dark .review-rating .stars{color:#bfe0b8}
 .service-label h3{position:relative;padding-top:16px}
 .service-label h3:before{content:'';position:absolute;top:0;left:0;width:32px;height:2px;background:var(--sage)}
 .faq-list summary:after,.price-category .plus{color:var(--sage-text)}
+
+/* Browser translation (Polish, Romanian, Lithuanian run 20-30% longer): let text wrap, never clip. */
+h1,h2,h3,h4,.panel-statement,.enquiry-crosslink p,.image-caption,.contact-top p{overflow-wrap:anywhere;hyphens:auto}
+h1,h2,h3{text-wrap:balance}
+.btn,.text-link,.mobile-nav a,.desktop-nav a,.gallery-card figcaption,.price-group li div{overflow-wrap:break-word;hyphens:auto}
+.btn{text-align:center}
+.enquiry-location a{white-space:normal}
+@media (min-width:801px) and (max-width:1120px){.nav-inner{gap:18px}.desktop-nav{flex-wrap:wrap;justify-content:flex-end;row-gap:2px;min-width:0}}
+@media (max-width:600px){.image-caption{width:auto;min-width:118px;max-width:min(160px,46vw)}}
+.mobile-call{gap:14px}
+.mobile-call>span{min-width:0}
+.notranslate{hyphens:manual}

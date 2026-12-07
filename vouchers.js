@@ -27,7 +27,7 @@
       cat.querySelectorAll('.price-group').forEach(function (g) {
         var groupName = g.querySelector('h4').textContent.split(':')[0].trim();
         g.querySelectorAll('li').forEach(function (li) {
-          var base = li.querySelector('div').childNodes[0].textContent.trim();
+          var nameEl = li.querySelector('div').cloneNode(true); var dur = nameEl.querySelector('small'); if (dur) dur.remove(); var base = nameEl.textContent.replace(/\s+/g, ' ').trim();
           var priceText = li.querySelector('strong').textContent.trim();
           var parts = priceText.split('/').map(function (s) { return s.trim(); });
           parts.forEach(function (p, i) {
@@ -51,7 +51,7 @@
       var lastGroup = '';
       treatments.filter(function (t) { return t.cat === cat; }).forEach(function (t) {
         if (t.group !== lastGroup) { html += '<h5>' + esc(t.group) + '</h5>'; lastGroup = t.group; }
-        html += '<label class="vb-check"><input type="checkbox" name="tr" value="' + t.id + '"><span class="vb-check-box" aria-hidden="true"></span><span class="vb-check-name">' + esc(t.name) + '</span><span class="vb-check-price">' + (t.price === null ? 'POA' : V.money(t.price)) + '</span></label>';
+        html += '<label class="vb-check"><input type="checkbox" name="tr" value="' + t.id + '"><span class="vb-check-box" aria-hidden="true"></span><span class="vb-check-name">' + esc(t.name) + '</span><span class="vb-check-price">' + (t.price === null ? 'Price on request' : V.money(t.price)) + '</span></label>';
       });
       html += '</div></details>';
     });
@@ -114,9 +114,9 @@
       h += '<div class="vb-total-row"><span>Voucher value</span><strong>' + (s.amount ? V.money(s.amount) : 'Choose an amount') + '</strong></div>';
     } else {
       s.chosen.forEach(function (t) {
-        h += '<div class="vb-total-line"><span>' + esc(t.name) + '</span><span>' + (t.price === null ? 'POA' : V.money(t.price)) + '</span></div>';
+        h += '<div class="vb-total-line"><span>' + esc(t.name) + '</span><span>' + (t.price === null ? 'Price on request' : V.money(t.price)) + '</span></div>';
       });
-      if (s.extra) h += '<div class="vb-total-line"><span>' + esc(s.extra) + '</span><span>POA</span></div>';
+      if (s.extra) h += '<div class="vb-total-line"><span>' + esc(s.extra) + '</span><span>Price on request</span></div>';
       if (!s.chosen.length && !s.extra) h += '<p class="vb-total-empty">Choose treatments to see an estimate.</p>';
       else h += '<div class="vb-total-row"><span>Estimated total</span><strong>' + V.money(s.total) + (s.poa ? '+' : '') + '</strong></div>';
     }
@@ -193,10 +193,10 @@
       .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
       .then(function (j) {
         if (j && j.ok) { success(j.ref, form.elements.name.value.trim()); return; }
-        showErrors([(j && j.error) || 'Sorry, that did not go through. Please call 01427 617211 and we will sort your voucher out.'], j && j.field ? [j.field] : []);
+        showErrors([(j && j.error) || 'Sorry, that did not go through. Please call 01427 617211 and we will arrange your voucher.'], j && j.field ? [j.field] : []);
       })
       .catch(function () {
-        showErrors(['Sorry, we could not send that just now. Please call 01427 617211 and we will sort your voucher out.'], []);
+        showErrors(['Sorry, we could not send that just now. Please call 01427 617211 and we will arrange your voucher.'], []);
       })
       .then(function () {
         submitBtn.disabled = false; submitBtn.removeAttribute('aria-busy'); label.textContent = original;
