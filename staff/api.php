@@ -49,7 +49,10 @@ function new_code(array $vouchers): string
     $taken = array_column($vouchers, 'code');
     for ($i = 0; $i < 200; $i++) {
         $c = 'AMY-';
-        for ($j = 0; $j < 4; $j++) {
+        for ($j = 0; $j < 6; $j++) {
+            if ($j === 3) {
+                $c .= '-';   // AMY-K7P-M3Q: six characters, read out in two threes
+            }
             $c .= CODE_ALPHABET[random_int(0, strlen(CODE_ALPHABET) - 1)];
         }
         if (!in_array($c, $taken, true)) {
