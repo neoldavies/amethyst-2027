@@ -9,6 +9,15 @@ declare(strict_types=1);
 
 require __DIR__ . '/../config.php';
 
+// The password on the /staff folder is the only thing standing between the public and the voucher list.
+// If that password is ever missing, refuse to run rather than hand the data out.
+$staffUser = $_SERVER['REMOTE_USER'] ?? $_SERVER['REDIRECT_REMOTE_USER'] ?? $_SERVER['PHP_AUTH_USER'] ?? '';
+if ($staffUser === '') {
+    header('X-Robots-Tag: noindex');
+    json_out(['ok' => false, 'error' => 'The staff folder is not password protected, so this is switched off. Turn on Directory Privacy for /staff in cPanel.'], 401);
+}
+header('X-Robots-Tag: noindex');
+
 if (($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') !== 'amethyst-staff') {
     json_out(['ok' => false, 'error' => 'Open this from the staff voucher page.'], 400);
 }
@@ -40,7 +49,10 @@ function new_code(array $vouchers): string
     $taken = array_column($vouchers, 'code');
     for ($i = 0; $i < 200; $i++) {
         $c = 'AMY-';
-        for ($j = 0; $j < 4; $j++) {
+        for ($j = 0; $j < 6; $j++) {
+            if ($j === 3) {
+                $c .= '-';   // AMY-K7P-M3Q: six characters, read out in two threes
+            }
             $c .= CODE_ALPHABET[random_int(0, strlen(CODE_ALPHABET) - 1)];
         }
         if (!in_array($c, $taken, true)) {
@@ -178,7 +190,10 @@ try {
             ]);
 
         case 'list':
-            $all = store_read();
+            $all = store_update(function (array &$data) {
+                purge_personal_data($data);
+                return $data['vouchers'];
+            });
             usort($all, fn($a, $b) => strcmp((string) ($b['created'] ?? ''), (string) ($a['created'] ?? '')));
             json_out(['ok' => true, 'vouchers' => array_values($all), 'now' => date('c')]);
 
