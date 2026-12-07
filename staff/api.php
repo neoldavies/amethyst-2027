@@ -9,6 +9,15 @@ declare(strict_types=1);
 
 require __DIR__ . '/../config.php';
 
+// The password on the /staff folder is the only thing standing between the public and the voucher list.
+// If that password is ever missing, refuse to run rather than hand the data out.
+$staffUser = $_SERVER['REMOTE_USER'] ?? $_SERVER['REDIRECT_REMOTE_USER'] ?? $_SERVER['PHP_AUTH_USER'] ?? '';
+if ($staffUser === '') {
+    header('X-Robots-Tag: noindex');
+    json_out(['ok' => false, 'error' => 'The staff folder is not password protected, so this is switched off. Turn on Directory Privacy for /staff in cPanel.'], 401);
+}
+header('X-Robots-Tag: noindex');
+
 if (($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') !== 'amethyst-staff') {
     json_out(['ok' => false, 'error' => 'Open this from the staff voucher page.'], 400);
 }
@@ -178,7 +187,10 @@ try {
             ]);
 
         case 'list':
-            $all = store_read();
+            $all = store_update(function (array &$data) {
+                purge_personal_data($data);
+                return $data['vouchers'];
+            });
             usort($all, fn($a, $b) => strcmp((string) ($b['created'] ?? ''), (string) ($a['created'] ?? '')));
             json_out(['ok' => true, 'vouchers' => array_values($all), 'now' => date('c')]);
 

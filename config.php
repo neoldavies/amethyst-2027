@@ -140,6 +140,7 @@ function store_update(callable $fn): mixed
         if (is_string($raw) && trim($raw) !== '') {
             @copy($file, $file . '.bak');
         }
+        purge_personal_data($data);
         ftruncate($fh, 0);
         rewind($fh);
         fwrite($fh, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
@@ -149,6 +150,42 @@ function store_update(callable $fn): mixed
         flock($fh, LOCK_UN);
         fclose($fh);
     }
+}
+
+/**
+ * Personal details are only kept while they are needed. 30 days after a voucher is redeemed, dismissed
+ * or expired, the buyer's name, email and phone, the To/From names and the message are wiped.
+ * The code, value, price and dates stay, so the takings still add up.
+ */
+const PURGE_AFTER_DAYS = 30;
+
+function purge_personal_data(array &$data): int
+{
+    $cut = time() - PURGE_AFTER_DAYS * 86400;
+    $n = 0;
+    foreach ($data['vouchers'] as &$v) {
+        if (!empty($v['purgedAt'])) {
+            continue;
+        }
+        $status = $v['status'] ?? '';
+        $when = match ($status) {
+            'redeemed'  => strtotime((string) ($v['redeemedAt'] ?? '')),
+            'cancelled' => strtotime((string) ($v['cancelledAt'] ?? $v['created'] ?? '')),
+            'active'    => ($v['expiry'] ?? '') !== '' ? strtotime($v['expiry'] . ' 23:59:59') : false,
+            default     => false,
+        };
+        if ($when === false || $when > $cut) {
+            continue;
+        }
+        $v['buyer'] = ['name' => '', 'email' => '', 'phone' => ''];
+        $v['to'] = '';
+        $v['from'] = '';
+        $v['message'] = '';
+        $v['purgedAt'] = date('c');
+        $n++;
+    }
+    unset($v);
+    return $n;
 }
 
 function store_read(): array

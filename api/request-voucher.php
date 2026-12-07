@@ -202,5 +202,5 @@ try {
     json_out(['ok' => true, 'ref' => $id]);
 } catch (Throwable $e) {
     error_log('request-voucher: ' . $e->getMessage());
-    json_out(['ok' => false, 'error' => 'Sorry, something went wrong. Please call ' . SALON_PHONE . ' and we will sort your voucher out.'], 500);
+    json_out(['ok' => false, 'error' => 'Sorry, something went wrong. Please call ' . SALON_PHONE . ' and we will arrange your voucher.'], 500);
 }
