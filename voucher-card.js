@@ -73,7 +73,7 @@
   /** Wait for the site fonts so the canvas never falls back to a default face. */
   function ready() {
     if (!document.fonts || !document.fonts.load) return Promise.resolve();
-    var sample = '£amethyst AMY-0123456789 ’';
+    var sample = '£amethyst AMY-0123456789 ’ łąęșțėū';
     var loads = Promise.all([
       document.fonts.load('400 40px "DM Sans"', sample),
       document.fonts.load('500 40px "DM Sans"', sample),
