@@ -1,0 +1,26 @@
+# Amethyst Nails & Beauty - Krystal public_html
+
+Options -Indexes
+
+# One address only: https://amethystnails.co.uk (no www, no http)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule (^|/)\.git(/|$) - [F,L]
+    RewriteCond %{HTTPS} off [OR]
+    RewriteCond %{HTTP_HOST} ^www\. [NC]
+    RewriteCond %{REQUEST_URI} !^/\.well-known/
+    RewriteRule ^ https://amethystnails.co.uk%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+    Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+</IfModule>
+
+# Never serve version control, notes, logs or backups
+<FilesMatch "(?i)(\.(md|log|bak|json|sql|ini|sh)|^\.nojekyll)$">
+    Require all denied
+</FilesMatch>
