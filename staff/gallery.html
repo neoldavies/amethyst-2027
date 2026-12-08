@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#faf7f2">
+<title>Staff gallery | Amethyst Nails &amp; Beauty</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('amethyst-theme');if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+<link rel="stylesheet" href="../polish.css?v=20261209">
+<style>
+body{padding-bottom:60px}
+.sg-bar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.sg-bar-in{max-width:900px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.sg-bar .wordmark{font-size:30px}
+.sg-bar h1{font:20px var(--serif);color:var(--muted)}
+.sg-bar nav{margin-left:auto;display:flex;gap:18px;font-size:14px}
+main{max-width:900px;margin:0 auto;padding:26px 20px}
+h2{font:26px var(--serif);margin:0 0 16px}
+.sg-upload{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:22px;display:grid;gap:16px;margin-bottom:40px}
+.sg-pick{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:150px;border:2px dashed #b5a6bb;border-radius:6px;cursor:pointer;text-align:center;padding:16px;font-size:15px;color:var(--muted)}
+.sg-pick strong{font:500 18px var(--sans);color:var(--ink)}
+.sg-pick input{position:absolute;width:1px;height:1px;opacity:0}
+.sg-pick:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+.sg-preview{display:none;gap:16px;align-items:flex-start}
+.sg-preview.on{display:flex}
+.sg-preview img{width:130px;height:130px;object-fit:cover;border-radius:4px;flex:none}
+.sg-preview p{font-size:13px;color:var(--muted);margin:0}
+.sg-field{display:grid;gap:6px}
+.sg-field label{font-size:14px;font-weight:500}
+.sg-field small{font-size:12px;color:var(--muted)}
+.sg-field input{min-height:48px;padding:10px 12px;border:1px solid #b5a6bb;border-radius:4px;background:var(--paper);color:var(--ink);font-size:16px;width:100%}
+.sg-tick{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.5}
+.sg-tick input{width:24px;height:24px;flex:none;margin-top:1px;accent-color:var(--accent-deep)}
+.sg-upload .btn{min-height:52px;justify-content:center}
+.sg-upload .btn[disabled]{opacity:.5;cursor:not-allowed;transform:none}
+.sg-status{font-size:14px;min-height:20px}
+.sg-status.err{color:#a2314b}
+html.dark .sg-status.err{color:#f2a3b4}
+.sg-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.sg-item{display:grid;grid-template-columns:110px 1fr;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:12px}
+.sg-item img{width:110px;height:110px;object-fit:cover;border-radius:3px}
+.sg-item .sg-field input{min-height:42px;font-size:15px}
+.sg-item-fields{display:grid;gap:8px;min-width:0}
+.sg-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sg-row button{min-height:42px;padding:6px 14px;border:1px solid #b5a6bb;border-radius:4px;background:var(--paper);color:var(--ink);font-size:14px}
+.sg-row button.del{margin-left:auto;color:#a2314b;border-color:#d9b3bd}
+html.dark .sg-row button.del{color:#f2a3b4}
+.sg-row button[disabled]{opacity:.4}
+.sg-empty{font-size:14px;color:var(--muted)}
+@media(max-width:560px){.sg-item{grid-template-columns:80px 1fr}.sg-item img{width:80px;height:80px}.sg-bar nav{margin-left:0}}
+</style>
+</head>
+<body>
+<header class="sg-bar">
+  <div class="sg-bar-in">
+    <span class="wordmark">amethyst</span>
+    <h1>Gallery photos</h1>
+    <nav aria-label="Staff pages"><a href="vouchers.html">Vouchers</a><a href="../gallery.html" target="_blank" rel="noopener">See the gallery</a></nav>
+  </div>
+</header>
+<main>
+  <h2>Add a photo</h2>
+  <form class="sg-upload" id="up" novalidate>
+    <label class="sg-pick" id="pick">
+      <input type="file" id="file" accept="image/*">
+      <strong>Choose a photo</strong>
+      <span>From your photos, or take one now</span>
+    </label>
+    <div class="sg-preview" id="preview"><img id="prev-img" alt=""><p id="prev-text">This is how it will look in the grid. It’s cropped to a square there, and shown in full when someone taps it.</p></div>
+    <div class="sg-field">
+      <label for="caption">Caption <small>(optional)</small></label>
+      <input id="caption" maxlength="120" autocomplete="off" placeholder="e.g. Chrome French with gold foil">
+      <small>What was done. No client names.</small>
+    </div>
+    <div class="sg-field">
+      <label for="colour">Colour <small>(optional)</small></label>
+      <input id="colour" maxlength="60" autocomplete="off" list="colours" placeholder="e.g. OPI Big Apple Red">
+      <datalist id="colours"></datalist>
+      <small>As it says on the bottle, so clients can ask for it.</small>
+    </div>
+    <label class="sg-tick"><input type="checkbox" id="consent"> <span>The client is happy for this photo to go on the website. No faces, and no rings or tattoos they’d rather keep private.</span></label>
+    <button class="btn" type="submit" id="go" disabled><span>Upload photo</span></button>
+    <div class="sg-status" id="status" role="status" aria-live="polite"></div>
+  </form>
+
+  <h2>On the website now</h2>
+  <p class="sg-empty" id="empty" hidden>No photos yet. The first one you add will show at the top.</p>
+  <ul class="sg-list" id="list"></ul>
+</main>
+<script>
+(function () {
+  'use strict';
+  var API = new URL('gallery-api.php', window.location.href);
+  var fileIn = document.getElementById('file');
+  var go = document.getElementById('go');
+  var status = document.getElementById('status');
+  var consent = document.getElementById('consent');
+  var prepared = null; // { photo, thumb } as JPEG data URLs, ready to send
+  var busy = false;
+
+  function say(msg, err) { status.textContent = msg; status.className = 'sg-status' + (err ? ' err' : ''); }
+
+  function api(action, body) {
+    var opt = { headers: { 'X-Requested-With': 'amethyst-staff' }, credentials: 'same-origin' };
+    if (body) { opt.method = 'POST'; opt.headers['Content-Type'] = 'application/json'; opt.body = JSON.stringify(body); }
+    var url = new URL(API); url.searchParams.set('action', action);
+    return fetch(url, opt).then(function (r) {
+      return r.json().catch(function () { throw new Error('The server did not answer properly. Check the internet and try again.'); });
+    }).then(function (d) {
+      if (!d.ok) throw new Error(d.error || 'That did not work. Try again.');
+      return d;
+    });
+  }
+
+  // Shrink on the phone. Drawing to a canvas also leaves behind the photo's hidden data, including where it was taken.
+  function loadImage(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var im = new Image();
+      im.onload = function () { resolve(im); };
+      im.onerror = function () { URL.revokeObjectURL(url); reject(new Error('This phone can’t open that photo. Try a different one, or a screenshot of it.')); };
+      im.src = url;
+    });
+  }
+  function draw(im, maxEdge, square, quality) {
+    var w = im.naturalWidth, h = im.naturalHeight, sx = 0, sy = 0, sw = w, sh = h;
+    if (square) { var s = Math.min(w, h); sx = (w - s) / 2; sy = (h - s) / 2; sw = sh = s; }
+    var scale = Math.min(1, maxEdge / Math.max(sw, sh));
+    var c = document.createElement('canvas');
+    c.width = Math.round(sw * scale); c.height = Math.round(sh * scale);
+    var ctx = c.getContext('2d');
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(im, sx, sy, sw, sh, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', quality);
+  }
+  function ready() { go.disabled = busy || !prepared || !consent.checked; }
+
+  fileIn.addEventListener('change', function () {
+    prepared = null; ready();
+    var f = fileIn.files && fileIn.files[0];
+    document.getElementById('preview').classList.remove('on');
+    if (!f) return;
+    say('Getting the photo ready…');
+    loadImage(f).then(function (im) {
+      if (im.naturalWidth < 300 || im.naturalHeight < 300) throw new Error('That photo is very small. Choose a bigger one.');
+      prepared = { photo: draw(im, 1800, false, 0.85), thumb: draw(im, 640, true, 0.8) };
+      URL.revokeObjectURL(im.src);
+      document.getElementById('prev-img').src = prepared.thumb;
+      document.getElementById('preview').classList.add('on');
+      say(consent.checked ? 'Ready. Tap Upload photo.' : 'Ready. Tick the box to say the client is happy, then upload.');
+      ready();
+    }).catch(function (e) { say(e.message, true); });
+  });
+  consent.addEventListener('change', function () { ready(); if (prepared && consent.checked) say('Ready. Tap Upload photo.'); });
+
+  document.getElementById('up').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!prepared) { say('Choose a photo first.', true); return; }
+    if (!consent.checked) { say('Tick the box to say the client is happy for it to go online.', true); return; }
+    busy = true; ready(); say('Uploading…');
+    api('add', {
+      photo: prepared.photo, thumb: prepared.thumb, consent: true,
+      caption: document.getElementById('caption').value, colour: document.getElementById('colour').value
+    }).then(function (d) {
+      prepared = null; fileIn.value = ''; consent.checked = false;
+      document.getElementById('caption').value = ''; document.getElementById('colour').value = '';
+      document.getElementById('preview').classList.remove('on');
+      say('Done. It’s on the website now, at the top.');
+      show(d.photos);
+    }).catch(function (e) { say(e.message, true); })
+      .then(function () { busy = false; ready(); });
+  });
+
+  function show(photos) {
+    var list = document.getElementById('list');
+    list.textContent = '';
+    document.getElementById('empty').hidden = photos.length > 0;
+    var dl = document.getElementById('colours'); dl.textContent = '';
+    var seen = {};
+    photos.forEach(function (p) {
+      if (p.colour && !seen[p.colour.toLowerCase()]) { seen[p.colour.toLowerCase()] = 1; var o = document.createElement('option'); o.value = p.colour; dl.appendChild(o); }
+    });
+    photos.forEach(function (p, i) {
+      var li = document.createElement('li'); li.className = 'sg-item';
+      var im = document.createElement('img'); im.src = '../gallery-photos/' + p.id + '-t.jpg'; im.alt = ''; im.loading = 'lazy';
+      var box = document.createElement('div'); box.className = 'sg-item-fields';
+      function field(label, val, max, listId) {
+        var w = document.createElement('div'); w.className = 'sg-field';
+        var inp = document.createElement('input'); inp.value = val; inp.maxLength = max; inp.autocomplete = 'off';
+        inp.setAttribute('aria-label', label); inp.placeholder = label; if (listId) inp.setAttribute('list', listId);
+        w.appendChild(inp); box.appendChild(w); return inp;
+      }
+      var cap = field('Caption', p.caption, 120);
+      var col = field('Colour', p.colour, 60, 'colours');
+      var row = document.createElement('div'); row.className = 'sg-row';
+      function btn(text, fn, label) { var b = document.createElement('button'); b.type = 'button'; b.textContent = text; if (label) b.setAttribute('aria-label', label); b.addEventListener('click', fn); row.appendChild(b); return b; }
+      var save = btn('Save', function () {
+        save.disabled = true;
+        api('update', { id: p.id, caption: cap.value, colour: col.value })
+          .then(function (d) { show(d.photos); })
+          .catch(function (e) { alert(e.message); save.disabled = false; });
+      });
+      save.hidden = true;
+      function dirty() { save.hidden = cap.value === p.caption && col.value === p.colour; }
+      cap.addEventListener('input', dirty); col.addEventListener('input', dirty);
+      var up = btn('↑', function () { move('up'); }, 'Move up');
+      var down = btn('↓', function () { move('down'); }, 'Move down');
+      up.disabled = i === 0; down.disabled = i === photos.length - 1;
+      function move(dir) { api('move', { id: p.id, dir: dir }).then(function (d) { show(d.photos); }).catch(function (e) { alert(e.message); }); }
+      var del = btn('Delete', function () {
+        if (!confirm('Take this photo off the website? It will be deleted.')) return;
+        api('delete', { id: p.id }).then(function (d) { show(d.photos); }).catch(function (e) { alert(e.message); });
+      });
+      del.className = 'del';
+      box.appendChild(row);
+      li.appendChild(im); li.appendChild(box); list.appendChild(li);
+    });
+  }
+
+  api('list').then(function (d) { show(d.photos); }).catch(function (e) { say(e.message, true); });
+})();
+</script>
+</body>
+</html>

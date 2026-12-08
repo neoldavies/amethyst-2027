@@ -229,6 +229,69 @@ function store_read(): array
     return $decoded['vouchers'];
 }
 
+/* ---------- Gallery: list in amethyst-data/gallery.json, photos in public_html/gallery-photos ---------- */
+
+function gallery_photo_dir(): string
+{
+    $dir = __DIR__ . '/gallery-photos';
+    if (!is_dir($dir) && !@mkdir($dir, 0755, true) && !is_dir($dir)) {
+        throw new RuntimeException('Could not create the gallery folder.');
+    }
+    return $dir;
+}
+
+/** Read-modify-write the gallery list under a lock. $fn gets the list of photos by reference. */
+function gallery_update(callable $fn): mixed
+{
+    $file = data_dir() . '/gallery.json';
+    $fh = fopen($file, 'c+');
+    if (!$fh) {
+        throw new RuntimeException('Could not open the gallery list.');
+    }
+    try {
+        if (!flock($fh, LOCK_EX)) {
+            throw new RuntimeException('Could not lock the gallery list.');
+        }
+        $raw = stream_get_contents($fh);
+        $photos = [];
+        if (is_string($raw) && trim($raw) !== '') {
+            $decoded = json_decode($raw, true);
+            if (!is_array($decoded) || !isset($decoded['photos']) || !is_array($decoded['photos'])) {
+                throw new RuntimeException('The gallery list looks damaged. Nothing was changed.');
+            }
+            $photos = $decoded['photos'];
+            @copy($file, $file . '.bak');
+        }
+        $result = $fn($photos);
+        ftruncate($fh, 0);
+        rewind($fh);
+        fwrite($fh, json_encode(['photos' => array_values($photos)], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+        fflush($fh);
+        return $result;
+    } finally {
+        flock($fh, LOCK_UN);
+        fclose($fh);
+    }
+}
+
+function gallery_read(): array
+{
+    $file = data_dir() . '/gallery.json';
+    if (!is_file($file)) {
+        return [];
+    }
+    $raw = '';
+    $fh = fopen($file, 'r');
+    if ($fh) {
+        flock($fh, LOCK_SH);
+        $raw = (string) stream_get_contents($fh);
+        flock($fh, LOCK_UN);
+        fclose($fh);
+    }
+    $decoded = json_decode($raw, true);
+    return is_array($decoded) && isset($decoded['photos']) && is_array($decoded['photos']) ? $decoded['photos'] : [];
+}
+
 /* ---------- Email: always From the salon address so SPF and DKIM line up ---------- */
 
 /**

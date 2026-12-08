@@ -1,0 +1,9 @@
+# Only the gallery's own photo files are served from here. Nothing else, and no scripts.
+Options -Indexes
+Require all denied
+<FilesMatch "^[a-f0-9]{16}(-t)?\.jpg$">
+    Require all granted
+</FilesMatch>
+<IfModule mod_headers.c>
+    Header set Cache-Control "public, max-age=31536000, immutable"
+</IfModule>
