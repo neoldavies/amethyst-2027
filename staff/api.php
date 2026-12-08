@@ -95,6 +95,10 @@ function studio_fields(array $in): array
     if (!valid_date($expiry) || $expiry < $today || $expiry > date('Y-m-d', strtotime('+3 years'))) {
         throw new RuntimeException('Check the expiry date. It must be a real date from today onwards.');
     }
+    $validFrom = clean_text($in['validFrom'] ?? '', 10);
+    if ($validFrom !== '' && (!valid_date($validFrom) || $validFrom > $expiry || $validFrom > date('Y-m-d', strtotime('+2 years')))) {
+        throw new RuntimeException('Check the "valid from" date. It must be a real date before the expiry date.');
+    }
     $email = clean_text($in['buyer']['email'] ?? '', 120);
     if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
         throw new RuntimeException('The buyer email address does not look right.');
@@ -116,6 +120,7 @@ function studio_fields(array $in): array
         'message' => clean_text($in['message'] ?? '', 200, true),
         'buyer' => ['name' => clean_text($in['buyer']['name'] ?? '', 80), 'email' => $email, 'phone' => $phone],
         'confirmedPrice' => round((float) $price, 2),
+        'validFrom' => $validFrom,
         'expiry' => $expiry,
     ];
 }
@@ -228,7 +233,7 @@ try {
                 $v['type'] = $f['type'];
                 $v['amount'] = $f['amount'];
                 $v['treatments'] = array_map(fn($n) => ['name' => $n, 'price' => $oldPrices[mb_strtolower($n)] ?? null], $f['names']);
-                foreach (['extra', 'delivery', 'style', 'payment', 'to', 'from', 'message', 'buyer', 'confirmedPrice', 'expiry'] as $k) {
+                foreach (['extra', 'delivery', 'style', 'payment', 'to', 'from', 'message', 'buyer', 'confirmedPrice', 'validFrom', 'expiry'] as $k) {
                     $v[$k] = $f[$k];
                 }
                 if (($v['code'] ?? '') === '') {
@@ -269,6 +274,7 @@ try {
                 'Code: ' . $v['code'],
                 'Value: ' . value_text($v),
                 'Confirmed price: ' . gbp((float) $v['confirmedPrice']),
+                (!empty($v['validFrom']) ? 'Valid from: ' . long_date($v['validFrom']) . ' (not before)' : 'Valid from: date of issue'),
                 'Valid until: ' . long_date($v['expiry']),
                 'For: ' . ($v['to'] ?: '(not named)') . ($v['from'] ? ', from ' . $v['from'] : ''),
             ];
@@ -355,11 +361,11 @@ try {
         case 'csv': {
             $rows = array_filter(store_read(), fn($v) => in_array($v['status'] ?? '', ['active', 'redeemed'], true));
             usort($rows, fn($a, $b) => strcmp((string) ($a['issuedAt'] ?? ''), (string) ($b['issuedAt'] ?? '')));
-            $head = ['Code', 'Status', 'Issued', 'Issued by', 'Expiry', 'Type', 'Confirmed price', 'Treatments', 'To', 'From', 'Buyer', 'Buyer email', 'Buyer phone', 'Delivery', 'Style', 'Redeemed', 'Redeemed by', 'Ref'];
+            $head = ['Code', 'Status', 'Issued', 'Issued by', 'Valid from', 'Expiry', 'Type', 'Confirmed price', 'Treatments', 'To', 'From', 'Buyer', 'Buyer email', 'Buyer phone', 'Delivery', 'Style', 'Redeemed', 'Redeemed by', 'Ref'];
             $out = "\xEF\xBB\xBF" . implode(',', array_map('csv_cell', $head)) . "\r\n";
             foreach ($rows as $v) {
                 $out .= implode(',', array_map('csv_cell', [
-                    $v['code'] ?? '', $v['status'] ?? '', $v['issuedAt'] ?? '', $v['issuedBy'] ?? '', $v['expiry'] ?? '',
+                    $v['code'] ?? '', $v['status'] ?? '', $v['issuedAt'] ?? '', $v['issuedBy'] ?? '', $v['validFrom'] ?? '', $v['expiry'] ?? '',
                     $v['type'] ?? '', $v['confirmedPrice'] ?? '', value_text($v), $v['to'] ?? '', $v['from'] ?? '',
                     $v['buyer']['name'] ?? '', $v['buyer']['email'] ?? '', $v['buyer']['phone'] ?? '',
                     $v['delivery'] ?? '', $v['style'] ?? '', $v['redeemedAt'] ?? '', $v['redeemedBy'] ?? '', $v['id'] ?? '',

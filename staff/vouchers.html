@@ -85,7 +85,7 @@ html.dark .sv-tag.ok{background:#27402a;color:#bfe0b8}html.dark .sv-tag.off{back
 .sv-toast[hidden]{display:none}
 @media(max-width:900px){.sv-studio{grid-template-columns:1fr}.sv-out{position:static}.sv-canvas{max-width:340px;margin:0 auto}}
 @media(max-width:520px){.sv-r2{grid-template-columns:1fr}.sv-who{margin-left:0;width:100%}.sv-who select{flex:1}.sv-small{min-width:70px;padding:0 10px}}
-</style>
+.sv-note{display:block;margin-top:4px;font-style:italic;white-space:normal}</style>
 </head>
 <body>
 <header class="sv-bar">
@@ -154,8 +154,8 @@ html.dark .sv-tag.ok{background:#27402a;color:#bfe0b8}html.dark .sv-tag.off{back
           <div class="sv-f"><button type="button" class="sv-linkbtn" id="s-copy">Copy payment reply to buyer</button><p class="sv-hint" id="s-copy-hint"></p></div>
         </fieldset>
         <fieldset id="s-fs-d"><legend>Expiry</legend>
-          <div class="sv-f"><label for="s-expiry">Valid until</label><input id="s-expiry" type="date"></div>
-          <div class="sv-f"><button type="button" class="sv-linkbtn" id="s-xmas">Set to 25 June (Christmas gifts)</button><p class="sv-hint">Defaults to 6 months from today. Vouchers issued 1 to 24 December are dated 25 December, so default to 25 June next year.</p></div>
+          <div class="sv-f"><label for="s-validfrom">Valid from (special day, optional)</label><input id="s-validfrom" type="date"></div><div class="sv-f"><label for="s-expiry">Valid until</label><input id="s-expiry" type="date"></div>
+          <div class="sv-f"><button type="button" class="sv-linkbtn" id="s-xmas">Christmas gift (from 25 December)</button><p class="sv-hint">Valid for 6 months from today. If the buyer chose a special day, it runs 6 months from that day and can’t be used before it.</p></div>
         </fieldset>
       </div>
 
@@ -187,7 +187,7 @@ html.dark .sv-tag.ok{background:#27402a;color:#bfe0b8}html.dark .sv-tag.off{back
 </main>
 <div class="sv-toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="../voucher-card.js"></script>
+<script src="../voucher-card.js?v=20261208b"></script>
 <script>
 (function () {
   'use strict';
@@ -222,19 +222,11 @@ html.dark .sv-tag.ok{background:#27402a;color:#bfe0b8}html.dark .sv-tag.off{back
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
   function today() { return ymd(new Date()); }
-  // 6 months from today. Christmas vouchers (issued 1 to 24 December) are dated 25 December, so run to 25 June.
-  function defaultExpiry(d) {
-    d = d || new Date();
-    var y = d.getFullYear(), m = d.getMonth();
-    if (m === 11 && d.getDate() <= 24) return (y + 1) + '-06-25';
-    var target = (m + 6) % 12;
-    var e = new Date(y, m + 6, d.getDate());
-    if (e.getMonth() !== target) e.setDate(0);
-    return ymd(e);
-  }
-  function christmasExpiry() {
-    var n = new Date();
-    return (n.getMonth() >= 6 ? n.getFullYear() + 1 : n.getFullYear()) + '-06-25';
+  // 6 months from today, or from the special day if there is one.
+  function defaultExpiry(from) { return V.sixMonths(from || today()); }
+  function nextChristmas() {
+    var n = new Date(), y = n.getFullYear();
+    return (n.getMonth() === 11 && n.getDate() > 25 ? y + 1 : y) + '-12-25';
   }
   function shortDate(iso) { var d = new Date(iso); return isNaN(d) ? '' : new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).format(d); }
   function priceText(n) { n = Number(n); return Math.round(n) === n ? String(n) : n.toFixed(2); }
@@ -291,7 +283,9 @@ html.dark .sv-tag.ok{background:#27402a;color:#bfe0b8}html.dark .sv-tag.off{back
         '<span>' + esc(b.name || 'Walk-in') + (b.phone ? ' · ' + esc(b.phone) : '') + '</span>' +
         '<span>' + (v.source === 'walkin' ? '<span class="sv-tag warn">Walk-in draft</span>' : '<span class="sv-tag">Website</span>') +
         (v.code ? '<span class="sv-tag ok">Code ' + esc(v.code) + '</span>' : '') +
-        esc(shortDate(v.created)) + (est ? ' · ' + esc(est) : '') + ' · ' + (v.delivery === 'printed' ? 'Printed card' : 'Digital') + '</span></button>' +
+        esc(shortDate(v.created)) + (est ? ' · ' + esc(est) : '') + ' · ' + (v.delivery === 'printed' ? 'Printed card' : 'Digital') + '</span>' +
+        (v.validFrom ? '<span>Special day: ' + esc(shortDate(v.validFrom + 'T12:00:00')) + '</span>' : '') +
+        (v.note ? '<span class="sv-note">Note: ' + esc(v.note) + '</span>' : '') + '</button>' +
         '<button type="button" class="sv-small" data-dismiss="' + esc(v.id) + '">Dismiss</button></li>';
     }).join('');
   }
@@ -310,15 +304,16 @@ html.dark .sv-tag.ok{background:#27402a;color:#bfe0b8}html.dark .sv-tag.off{back
     if (!list.length) { $('reg-list').innerHTML = '<li class="sv-empty">' + (all.length ? 'Nothing matches that search.' : 'No issued vouchers yet.') + '</li>'; return; }
     var t = today();
     $('reg-list').innerHTML = list.map(function (v) {
-      var b = v.buyer || {}, expired = v.status === 'active' && v.expiry < t;
-      var tag = v.status === 'redeemed' ? '<span class="sv-tag off">Redeemed</span>' : (expired ? '<span class="sv-tag warn">Expired</span>' : '<span class="sv-tag ok">Active</span>');
+      var b = v.buyer || {}, expired = v.status === 'active' && v.expiry < t, early = v.status === 'active' && v.validFrom && v.validFrom > t;
+      var tag = v.status === 'redeemed' ? '<span class="sv-tag off">Redeemed</span>' : (expired ? '<span class="sv-tag warn">Expired</span>' : (early ? '<span class="sv-tag warn">Not valid yet</span>' : '<span class="sv-tag ok">Active</span>'));
       var what = v.type === 'amount' ? V.money(v.amount) : (v.treatments || []).map(function (x) { return x.name; }).concat(v.extra ? [v.extra] : []).join(', ');
       return '<li class="sv-card sv-reg"><div class="sv-reg-head"><span class="sv-code">' + esc(v.code) + '</span>' + tag + '</div>' +
         '<div class="sv-reg-meta"><b>' + esc(what) + '</b> · paid ' + esc(V.money(v.confirmedPrice)) + '<br>' +
         'For ' + esc(v.to || '?') + ' from ' + esc(v.from || '?') + ' · buyer ' + esc(b.name || '?') + (b.phone ? ' (' + esc(b.phone) + ')' : '') + '<br>' +
-        'Issued ' + esc(shortDate(v.issuedAt)) + ' by ' + esc(v.issuedBy || '?') + ' · expires ' + esc(shortDate(v.expiry + 'T12:00:00')) +
+        'Issued ' + esc(shortDate(v.issuedAt)) + ' by ' + esc(v.issuedBy || '?') + (v.validFrom ? ' · valid from ' + esc(shortDate(v.validFrom + 'T12:00:00')) : '') + ' · expires ' + esc(shortDate(v.expiry + 'T12:00:00')) +
+        (v.note ? '<br>Note: ' + esc(v.note) : '') +
         (v.status === 'redeemed' ? '<br>Redeemed ' + esc(shortDate(v.redeemedAt)) + ' by ' + esc(v.redeemedBy || '?') : '') + '</div>' +
-        (v.status === 'active' ? '<button type="button" class="btn" data-redeem="' + esc(v.id) + '" data-code="' + esc(v.code) + '" data-expired="' + (expired ? '1' : '') + '">Mark redeemed</button>' : '') + '</li>';
+        (v.status === 'active' ? '<button type="button" class="btn" data-redeem="' + esc(v.id) + '" data-code="' + esc(v.code) + '" data-expired="' + (expired ? '1' : '') + '" data-early="' + (early ? esc(shortDate(v.validFrom + 'T12:00:00')) : '') + '">Mark redeemed</button>' : '') + '</li>';
     }).join('');
   }
 
@@ -335,7 +330,7 @@ html.dark .sv-tag.ok{background:#27402a;color:#bfe0b8}html.dark .sv-tag.off{back
   $('reg-list').addEventListener('click', function (e) {
     var b = e.target.closest('[data-redeem]'); if (!b) return;
     var by = needWho(); if (!by) return;
-    var msg = 'Mark ' + b.dataset.code + ' as redeemed by ' + by + '? This cannot be undone.' + (b.dataset.expired ? '\n\nThis voucher has EXPIRED.' : '');
+    var msg = 'Mark ' + b.dataset.code + ' as redeemed by ' + by + '? This cannot be undone.' + (b.dataset.expired ? '\n\nThis voucher has EXPIRED.' : '') + (b.dataset.early ? '\n\nThis voucher is NOT VALID until ' + b.dataset.early + '.' : '');
     if (!window.confirm(msg)) return;
     b.disabled = true;
     call('redeem', { id: b.dataset.redeem, by: by }).then(load).then(function () { toast(b.dataset.code + ' marked redeemed.'); })
@@ -372,7 +367,7 @@ html.dark .sv-tag.ok{background:#27402a;color:#bfe0b8}html.dark .sv-tag.off{back
       style: radio('sstyle') || 'cream', delivery: $('s-delivery').value, payment: $('s-payment').value,
       to: $('s-to').value.trim(), from: $('s-from').value.trim(), message: $('s-message').value.trim(),
       buyer: { name: $('s-bname').value.trim(), email: $('s-bemail').value.trim(), phone: $('s-bphone').value.trim() },
-      confirmedPrice: price, expiry: $('s-expiry').value
+      confirmedPrice: price, validFrom: $('s-validfrom').value, expiry: $('s-expiry').value
     };
   }
   function keyOf(d) { var c = JSON.parse(JSON.stringify(d)); delete c.id; return JSON.stringify(c); }
@@ -381,7 +376,7 @@ html.dark .sv-tag.ok{background:#27402a;color:#bfe0b8}html.dark .sv-tag.off{back
     var d = readStudio();
     V.draw($('s-canvas'), {
       type: d.type, amount: d.amount || 0, lines: d.treatments, extra: d.extra, to: d.to, from: d.from, message: d.message,
-      style: d.style, code: cur && cur.code ? cur.code : '', expiry: d.expiry
+      style: d.style, code: cur && cur.code ? cur.code : '', expiry: d.expiry, validFrom: d.validFrom
     });
   }
 
@@ -398,6 +393,7 @@ html.dark .sv-tag.ok{background:#27402a;color:#bfe0b8}html.dark .sv-tag.off{back
     drawStudio();
     updateCopyHint();
   }
+  $('s-validfrom').addEventListener('change', function () { $('s-expiry').value = defaultExpiry($('s-validfrom').value); });
   ['s-fs-a', 's-fs-b', 's-fs-c', 's-fs-d'].forEach(function (id) { $(id).addEventListener('input', syncStudio); $(id).addEventListener('change', syncStudio); });
 
   function resetStudio(v) {
@@ -416,7 +412,8 @@ html.dark .sv-tag.ok{background:#27402a;color:#bfe0b8}html.dark .sv-tag.off{back
     $('s-to').value = v.to || ''; $('s-from').value = v.from || ''; $('s-message').value = v.message || '';
     var b = v.buyer || {};
     $('s-bname').value = b.name || ''; $('s-bemail').value = b.email || ''; $('s-bphone').value = b.phone || '';
-    $('s-expiry').value = v.expiry || defaultExpiry();
+    $('s-validfrom').value = v.validFrom || '';
+    $('s-expiry').value = v.expiry || defaultExpiry(v.validFrom);
     $('s-deliver').hidden = !(cur && cur.code);
     $('s-issue').firstElementChild.textContent = cur && cur.code ? 'Update voucher' : 'Activate & issue (once paid)';
     $('s-email').disabled = true; $('s-share').disabled = true;
@@ -448,7 +445,7 @@ html.dark .sv-tag.ok{background:#27402a;color:#bfe0b8}html.dark .sv-tag.off{back
   }
 
   $('s-new').addEventListener('click', function () { resetStudio(null); window.scrollTo({ top: 0 }); });
-  $('s-xmas').addEventListener('click', function () { $('s-expiry').value = christmasExpiry(); syncStudio(); });
+  $('s-xmas').addEventListener('click', function () { $('s-validfrom').value = nextChristmas(); $('s-expiry').value = defaultExpiry(nextChristmas()); syncStudio(); });
 
   /* Payment reply helper */
   function paymentReply() {

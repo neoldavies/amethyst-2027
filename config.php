@@ -24,7 +24,7 @@ date_default_timezone_set('Europe/London');
  * The short version printed on each voucher lives in voucher-card.js.
  */
 const TERMS_FULL = [
-    ['Validity', 'Vouchers are valid for 6 months from the date of issue. Christmas vouchers bought from 1 to 24 December are dated 25 December, so they are valid until 25 June the following year. A voucher must be redeemed before the expiry date shown.'],
+    ['Validity', 'Vouchers are valid for 6 months from the date of issue. If you choose a special day when buying, such as Christmas Day or a birthday, the voucher is valid for 6 months from that day instead, and cannot be used before it. A voucher must be redeemed before the expiry date shown.'],
     ['Booking', 'All visits are by appointment. Please call 01427 617211 to book and quote your voucher code when arranging your visit.'],
     ['Single use and safekeeping', 'Each voucher carries a unique single-use code. Please save it carefully and treat it like cash. Lost, deleted, or forwarded vouchers cannot be replaced or reissued, and once a code has been redeemed it cannot be used again.'],
     ['Treatments and value', 'Monetary vouchers can be put towards any treatment. Treatment vouchers may be swapped for another treatment of equal or higher value (paying any difference at your appointment). No cash change is given for unused balances.'],
@@ -103,6 +103,20 @@ function clean_text(mixed $v, int $max, bool $multiline = false): string
 }
 
 /* ---------- Storage: one JSON file outside public_html, guarded by flock() ---------- */
+
+/** 6 months on from a Y-m-d date, clamped to the month end (31 Aug becomes 28 Feb). */
+function six_months(string $ymd): string
+{
+    $d = DateTime::createFromFormat('!Y-m-d', $ymd);
+    if (!$d) {
+        return '';
+    }
+    $day = (int) $d->format('j');
+    $d->modify('first day of +6 months');
+    $last = (int) $d->format('t');
+    $d->setDate((int) $d->format('Y'), (int) $d->format('n'), min($day, $last));
+    return $d->format('Y-m-d');
+}
 
 function data_dir(): string
 {

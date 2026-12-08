@@ -18,6 +18,21 @@
   var treatPanel = document.getElementById('vb-treat-panel');
 
   var treatments = []; // { id, cat, group, name, price|null }
+  var forDate = document.getElementById('vb-fordate');
+  var dateWrap = document.getElementById('vb-date-wrap');
+  var dateInput = document.getElementById('vb-date');
+  var validNote = document.getElementById('vb-valid-note');
+  function ymdOf(d) { var p = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
+  var todayYmd = ymdOf(new Date());
+  var maxYmd = (function () { var d = new Date(); d.setFullYear(d.getFullYear() + 1); return ymdOf(d); })();
+  dateInput.min = todayYmd; dateInput.max = maxYmd;
+  forDate.addEventListener('change', function () {
+    if (forDate.checked && !dateInput.value) {
+      var n = new Date();
+      if (n.getMonth() === 11 && n.getDate() <= 24) dateInput.value = n.getFullYear() + '-12-25';
+    }
+    if (forDate.checked) setTimeout(function () { dateInput.focus(); }, 0);
+  });
 
   /* ---------- Read the treatments straight from the price list so the two never drift apart ---------- */
   function parsePrices() {
@@ -90,7 +105,8 @@
     return {
       type: type, amount: amount, custom: custom, chosen: chosen, extra: extra, total: total, poa: poa,
       delivery: radio('delivery') || 'digital', style: radio('style') || 'cream',
-      to: form.elements.to.value.trim(), from: form.elements.from.value.trim(), message: form.elements.message.value.trim()
+      to: form.elements.to.value.trim(), from: form.elements.from.value.trim(), message: form.elements.message.value.trim(),
+      giftDate: forDate.checked ? dateInput.value : ''
     };
   }
 
@@ -104,7 +120,8 @@
     var s = state();
     V.draw(canvas, {
       type: s.type, amount: s.amount || 0, lines: s.chosen.map(function (t) { return t.name; }), extra: s.extra,
-      to: s.to, from: s.from, message: s.message, style: s.style
+      to: s.to, from: s.from, message: s.message, style: s.style,
+      validFrom: s.giftDate, expiry: s.giftDate ? V.sixMonths(s.giftDate) : ''
     }, { preview: true });
   }
 
@@ -120,12 +137,20 @@
       if (!s.chosen.length && !s.extra) h += '<p class="vb-total-empty">Choose treatments to see an estimate.</p>';
       else h += '<div class="vb-total-row"><span>Estimated total</span><strong>' + V.money(s.total) + (s.poa ? '+' : '') + '</strong></div>';
     }
+    h += '<div class="vb-total-line"><span>Valid</span><span>' + esc(validText(s)) + '</span></div>';
     if (s.poa) h += '<p class="vb-total-note">Final price confirmed by the salon.</p>';
     totalBox.innerHTML = h;
   }
 
+  function validText(s) {
+    if (!s.giftDate) return '6 months from the day we issue it';
+    return V.longDate(s.giftDate) + ' to ' + V.longDate(V.sixMonths(s.giftDate));
+  }
   function sync() {
     var s = state();
+    dateWrap.hidden = !forDate.checked;
+    validNote.textContent = !forDate.checked ? 'Valid for 6 months from the day we issue it.'
+      : (s.giftDate ? 'Valid from ' + V.longDate(s.giftDate) + ' until ' + V.longDate(V.sixMonths(s.giftDate)) + '. It can’t be used before the special day.' : 'Choose the day. The voucher will be valid for 6 months from then, and can’t be used before it.');
     amountPanel.hidden = s.type !== 'amount';
     treatPanel.hidden = s.type !== 'treatments';
     customWrap.hidden = radio('amount') !== 'custom';
@@ -152,6 +177,7 @@
     } else if (!s.chosen.length && !s.extra) {
       errs.push('Choose at least one treatment, or tell us what you have in mind.');
     }
+    if (forDate.checked && (!s.giftDate || s.giftDate < todayYmd || s.giftDate > maxYmd)) { errs.push('Choose the special day, between today and a year from now.'); bad.push('giftDate'); }
     if (!s.to) { errs.push('Who is the voucher for?'); bad.push('to'); }
     if (!s.from) { errs.push('Who is it from?'); bad.push('from'); }
     if (!form.elements.name.value.trim()) { errs.push('Please add your name.'); bad.push('name'); }
@@ -177,6 +203,8 @@
     fd.append('to', s.to);
     fd.append('from', s.from);
     fd.append('message', s.message);
+    fd.append('giftDate', s.giftDate);
+    fd.append('note', form.elements.note.value.trim());
     fd.append('name', form.elements.name.value.trim());
     fd.append('email', form.elements.email.value.trim());
     fd.append('phone', form.elements.phone.value.trim());

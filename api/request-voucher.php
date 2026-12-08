@@ -77,6 +77,8 @@ try {
     $email   = clean_text($_POST['email'] ?? '', 120);
     $phone   = clean_text($_POST['phone'] ?? '', 25);
     $extra   = clean_text($_POST['extra'] ?? '', 200);
+    $giftDate = clean_text($_POST['giftDate'] ?? '', 10);
+    $note    = clean_text($_POST['note'] ?? '', 300, true);
 
     if ($to === '')   bad('to', 'Please tell us who the voucher is for.');
     if ($from === '') bad('from', 'Please tell us who it is from.');
@@ -85,6 +87,14 @@ try {
     $phoneNorm = normalise_phone($phone);
     if ($phoneNorm === null) bad('phone', 'That phone number does not look right. Add the country code if it is not a UK number, or leave it blank.');
     $phone = $phoneNorm;
+    $validUntil = '';
+    if ($giftDate !== '') {
+        $gd = DateTime::createFromFormat('!Y-m-d', $giftDate);
+        if (!$gd || $gd->format('Y-m-d') !== $giftDate || $giftDate < date('Y-m-d') || $giftDate > date('Y-m-d', strtotime('+1 year'))) {
+            bad('giftDate', 'Choose the special day, between today and a year from now.');
+        }
+        $validUntil = six_months($giftDate);
+    }
 
     $amount = null;
     $treatments = [];
@@ -149,7 +159,9 @@ try {
         'payment' => $payment,
         'confirmedPrice' => null,
         'code' => '',
-        'expiry' => '',
+        'note' => $note,
+        'validFrom' => $giftDate,
+        'expiry' => $validUntil,
     ];
 
     store_update(function (array &$data) use ($record) {
@@ -189,6 +201,10 @@ try {
     $lines[] = "To: $to";
     $lines[] = "From: $from";
     $lines[] = 'Message: ' . ($message !== '' ? $message : '(none)');
+    $lines[] = $giftDate !== ''
+        ? 'Special day: ' . DateTime::createFromFormat('!Y-m-d', $giftDate)->format('j F Y') . ' (valid from then until ' . DateTime::createFromFormat('!Y-m-d', $validUntil)->format('j F Y') . ')'
+        : 'Special day: none (valid 6 months from issue)';
+    $lines[] = 'Note for the salon: ' . ($note !== '' ? $note : '(none)');
     $lines[] = '';
     $lines[] = 'Review, confirm the price and activate once paid:';
     $lines[] = SITE_URL . '/staff/vouchers.html';

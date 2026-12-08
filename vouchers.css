@@ -98,3 +98,6 @@ html.dark .vb-errors{background:#3b1f29;color:#f5cfd7;border-color:#c9566f}
 @media(max-width:1000px){.vb-layout{grid-template-columns:1fr;gap:34px}.vb-side{position:static;order:-1;grid-template-columns:minmax(0,320px) 1fr;align-items:start}}
 @media(max-width:600px){.gift-section .vb{margin-top:60px}.vb-side{grid-template-columns:1fr}.vb-canvas{max-width:340px;margin:0 auto}.vb-step{padding:22px 18px 24px}.vb-step legend{font-size:22px}.vb-row{grid-template-columns:1fr}.vb-seg label{flex:1 1 100%}.vb-seg span{width:100%}.vb-pay{grid-template-columns:1fr}.vb-styles{gap:8px}.vb-styles label{width:calc((100% - 16px)/3)}.vb-form>.btn{justify-self:stretch}}
 @media(prefers-reduced-motion:reduce){.vb-cat summary .plus,.vb-seg span,.vb-chips span{transition:none}}
+
+/* Special day and note */
+.vb-tick{display:flex !important;align-items:center;gap:10px;font-size:13px !important;font-weight:400 !important;cursor:pointer}.vb-tick input{width:18px;height:18px;margin:0;accent-color:var(--accent-deep);flex-shrink:0}.vb-gift .vb-valid{margin-top:8px;color:var(--accent);font-weight:500}.vb-gift #vb-date-wrap{margin-top:12px}.vb-gift input[type=date]{max-width:220px}

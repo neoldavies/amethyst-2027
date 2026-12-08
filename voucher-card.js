@@ -11,7 +11,7 @@
     lilac: { label: 'Soft Lilac', bg: '#e3d8e9', ink: '#3f2a4d', soft: '#a58fb3', box: '#f3edf6' }
   };
 
-  var TERMS_SHORT = 'Valid for 6 months from issue (Christmas vouchers bought 1 to 24 December are dated 25 December and valid until 25 June). Single use only, so please treat your voucher and code like cash, as lost, deleted, or shared vouchers cannot be replaced or reissued. Non-refundable and cannot be exchanged for cash. Call 01427 617211 to book. Eye treatments require a patch test. Please give at least 24 hours’ notice to reschedule. Full terms at amethystnails.co.uk.';
+  var TERMS_SHORT = 'Valid for 6 months from issue, or from the special day shown and not before it. Single use only, so please treat your voucher and code like cash, as lost, deleted, or shared vouchers cannot be replaced or reissued. Non-refundable and cannot be exchanged for cash. Call 01427 617211 to book. Eye treatments require a patch test. Please give at least 24 hours’ notice to reschedule. Full terms at amethystnails.co.uk.';
 
   function font(ctx, weight, size, family, style) {
     ctx.font = (style ? style + ' ' : '') + weight + ' ' + size + 'px ' + family;
@@ -207,7 +207,10 @@
     // ----- Expiry and contact -----
     ctx.fillStyle = p.ink; ctx.textAlign = 'center';
     font(ctx, 500, 30, SANS);
-    ctx.fillText(o.preview || !d.expiry ? 'Valid for 6 months from issue' : 'Valid until ' + longDate(d.expiry), W / 2, expBase);
+    var expText = 'Valid for 6 months from issue';
+    if (d.validFrom && d.expiry) expText = 'Valid ' + longDate(d.validFrom) + ' to ' + longDate(d.expiry);
+    else if (d.expiry && !o.preview) expText = 'Valid until ' + longDate(d.expiry);
+    ctx.fillText(expText, W / 2, expBase);
     font(ctx, 500, 30, SANS); ctx.fillText('Book your visit: 01427 617211', W / 2, phoneBase);
     font(ctx, 400, 25, SANS); ctx.fillText('98 Trinity Street, Gainsborough, DN21 1HS  ·  amethystnails.co.uk', W / 2, addrBase);
 
@@ -232,5 +235,16 @@
     }
   }
 
-  root.AmethystVoucher = { draw: draw, ready: ready, palettes: PALETTES, termsShort: TERMS_SHORT, longDate: longDate, money: money, width: W, height: H };
+  /* 6 months on from a YYYY-MM-DD date, clamped to the month end (31 Aug becomes 28 Feb). */
+  function sixMonths(ymd) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(ymd || '');
+    if (!m) return '';
+    var y = +m[1], mo = +m[2] - 1 + 6, d = +m[3];
+    var e = new Date(y, mo, d);
+    if (e.getMonth() !== ((mo % 12) + 12) % 12) e = new Date(y, mo + 1, 0);
+    var p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return e.getFullYear() + '-' + p(e.getMonth() + 1) + '-' + p(e.getDate());
+  }
+
+  root.AmethystVoucher = { sixMonths: sixMonths, draw: draw, ready: ready, palettes: PALETTES, termsShort: TERMS_SHORT, longDate: longDate, money: money, width: W, height: H };
 })(window);
