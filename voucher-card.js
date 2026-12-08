@@ -11,7 +11,7 @@
     lilac: { label: 'Soft Lilac', bg: '#e3d8e9', ink: '#3f2a4d', soft: '#a58fb3', box: '#f3edf6' }
   };
 
-  var TERMS_SHORT = 'Valid for 12 months from issue (December vouchers valid until 31 December the following year). Single use only, so please treat your voucher and code like cash, as lost, deleted, or shared vouchers cannot be replaced or reissued. Non-refundable and cannot be exchanged for cash. Call 01427 617211 to book. Eye treatments require a patch test. Please give at least 24 hours’ notice to reschedule. Full terms at amethystnails.co.uk.';
+  var TERMS_SHORT = 'Valid for 6 months from issue (Christmas vouchers bought 1 to 24 December are dated 25 December and valid until 25 June). Single use only, so please treat your voucher and code like cash, as lost, deleted, or shared vouchers cannot be replaced or reissued. Non-refundable and cannot be exchanged for cash. Call 01427 617211 to book. Eye treatments require a patch test. Please give at least 24 hours’ notice to reschedule. Full terms at amethystnails.co.uk.';
 
   function font(ctx, weight, size, family, style) {
     ctx.font = (style ? style + ' ' : '') + weight + ' ' + size + 'px ' + family;
@@ -207,7 +207,7 @@
     // ----- Expiry and contact -----
     ctx.fillStyle = p.ink; ctx.textAlign = 'center';
     font(ctx, 500, 30, SANS);
-    ctx.fillText(o.preview || !d.expiry ? 'Valid for 12 months from issue' : 'Valid until ' + longDate(d.expiry), W / 2, expBase);
+    ctx.fillText(o.preview || !d.expiry ? 'Valid for 6 months from issue' : 'Valid until ' + longDate(d.expiry), W / 2, expBase);
     font(ctx, 500, 30, SANS); ctx.fillText('Book your visit: 01427 617211', W / 2, phoneBase);
     font(ctx, 400, 25, SANS); ctx.fillText('98 Trinity Street, Gainsborough, DN21 1HS  ·  amethystnails.co.uk', W / 2, addrBase);
 

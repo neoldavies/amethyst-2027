@@ -24,7 +24,7 @@ date_default_timezone_set('Europe/London');
  * The short version printed on each voucher lives in voucher-card.js.
  */
 const TERMS_FULL = [
-    ['Validity', 'Vouchers are valid for 12 months from the date of issue, and any voucher bought in December is valid right through until 31 December the following year. A voucher must be redeemed before the expiry date shown.'],
+    ['Validity', 'Vouchers are valid for 6 months from the date of issue. Christmas vouchers bought from 1 to 24 December are dated 25 December, so they are valid until 25 June the following year. A voucher must be redeemed before the expiry date shown.'],
     ['Booking', 'All visits are by appointment. Please call 01427 617211 to book and quote your voucher code when arranging your visit.'],
     ['Single use and safekeeping', 'Each voucher carries a unique single-use code. Please save it carefully and treat it like cash. Lost, deleted, or forwarded vouchers cannot be replaced or reissued, and once a code has been redeemed it cannot be used again.'],
     ['Treatments and value', 'Monetary vouchers can be put towards any treatment. Treatment vouchers may be swapped for another treatment of equal or higher value (paying any difference at your appointment). No cash change is given for unused balances.'],

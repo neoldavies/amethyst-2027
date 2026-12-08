@@ -155,7 +155,7 @@ html.dark .sv-tag.ok{background:#27402a;color:#bfe0b8}html.dark .sv-tag.off{back
         </fieldset>
         <fieldset id="s-fs-d"><legend>Expiry</legend>
           <div class="sv-f"><label for="s-expiry">Valid until</label><input id="s-expiry" type="date"></div>
-          <div class="sv-f"><button type="button" class="sv-linkbtn" id="s-xmas">Set to 31 Dec next year (Christmas gifts)</button><p class="sv-hint">Defaults to 12 months from today. Vouchers issued in December default to 31 December next year.</p></div>
+          <div class="sv-f"><button type="button" class="sv-linkbtn" id="s-xmas">Set to 25 June (Christmas gifts)</button><p class="sv-hint">Defaults to 6 months from today. Vouchers issued 1 to 24 December are dated 25 December, so default to 25 June next year.</p></div>
         </fieldset>
       </div>
 
@@ -222,14 +222,19 @@ html.dark .sv-tag.ok{background:#27402a;color:#bfe0b8}html.dark .sv-tag.off{back
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
   function today() { return ymd(new Date()); }
-  // 12 months from today, except December issues run to 31 December the following year.
+  // 6 months from today. Christmas vouchers (issued 1 to 24 December) are dated 25 December, so run to 25 June.
   function defaultExpiry(d) {
     d = d || new Date();
     var y = d.getFullYear(), m = d.getMonth();
-    if (m === 11) return (y + 1) + '-12-31';
-    var e = new Date(y + 1, m, d.getDate());
-    if (e.getMonth() !== m) e.setDate(0);
+    if (m === 11 && d.getDate() <= 24) return (y + 1) + '-06-25';
+    var target = (m + 6) % 12;
+    var e = new Date(y, m + 6, d.getDate());
+    if (e.getMonth() !== target) e.setDate(0);
     return ymd(e);
+  }
+  function christmasExpiry() {
+    var n = new Date();
+    return (n.getMonth() >= 6 ? n.getFullYear() + 1 : n.getFullYear()) + '-06-25';
   }
   function shortDate(iso) { var d = new Date(iso); return isNaN(d) ? '' : new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).format(d); }
   function priceText(n) { n = Number(n); return Math.round(n) === n ? String(n) : n.toFixed(2); }
@@ -443,7 +448,7 @@ html.dark .sv-tag.ok{background:#27402a;color:#bfe0b8}html.dark .sv-tag.off{back
   }
 
   $('s-new').addEventListener('click', function () { resetStudio(null); window.scrollTo({ top: 0 }); });
-  $('s-xmas').addEventListener('click', function () { $('s-expiry').value = (new Date().getFullYear() + 1) + '-12-31'; syncStudio(); });
+  $('s-xmas').addEventListener('click', function () { $('s-expiry').value = christmasExpiry(); syncStudio(); });
 
   /* Payment reply helper */
   function paymentReply() {
