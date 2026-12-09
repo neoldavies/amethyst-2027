@@ -85,3 +85,23 @@ h1,h2,h3{text-wrap:balance}
 @media(max-width:900px){.work-grid{grid-template-columns:repeat(3,1fr);gap:16px}}
 @media(max-width:650px){.work-grid{grid-template-columns:repeat(2,1fr);gap:10px}.work-caption{font-size:12px}.work-viewer-in{padding:60px 10px 20px}.wv-prev,.wv-next{top:auto;bottom:14px;transform:none}.work-viewer img{max-height:calc(100vh - 200px)}}
 @media(prefers-reduced-motion:reduce){.work-open img{transition:none}}
+
+/* Sticky news banner (sits inside the sticky header) */
+.sticky-news{background:#e6f0e2;border-bottom:1px solid var(--sage);color:var(--ink)}
+.sticky-news p{margin:0;padding:8px 20px;text-align:center;font:500 13px/1.4 var(--sans)}
+.sticky-news a{color:var(--sage-text);font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.sticky-news a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+html.dark .sticky-news{background:#243024;border-bottom-color:var(--sage)}
+/* Fourth team card: the vacancy */
+@media(min-width:601px){.team-grid{grid-template-columns:1fr 1fr}.team-card p{max-width:none}}
+.team-card-join{position:relative;background:#e6f0e2;border:1px solid var(--sage);border-radius:4px;padding:25px 25px 25px}
+.team-card-join .monogram{background:var(--sage);color:var(--white)}
+.team-card-join .team-role{color:var(--sage-text)}
+.team-card-join p{color:var(--ink)}
+.team-join-link{display:inline-block;margin-top:14px;color:var(--sage-text);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.team-join-link::after{content:"";position:absolute;inset:0}
+.team-card-join:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(48,38,54,.12)}
+.team-card-join:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){.team-card-join{transition:transform .2s,box-shadow .2s}}
+@media(prefers-reduced-motion:reduce){.team-card-join:hover{transform:none}}
+html.dark .team-card-join{background:#243024}

@@ -10,3 +10,18 @@ const gallery=document.querySelector('#gallery-track');document.querySelectorAll
 document.querySelectorAll('[data-open-price]').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.price-category').forEach(d=>{d.open=d.querySelector('summary').textContent.includes(a.dataset.openPrice)})}));
 // Each category stays open until the visitor chooses to close it.
 document.querySelector('#copyright-year').textContent=new Date().getFullYear();
+
+/* Sticky news banner. One place to edit: set STICKY_NEWS to null to remove it everywhere. */
+const STICKY_NEWS={text:'We’re recruiting: nail technician & beauty therapist.',link:'See the vacancy',href:'join-the-team.html'};
+(()=>{
+const header=document.querySelector('.site-header');
+if(!STICKY_NEWS||!header||/join-the-team/.test(location.pathname))return;
+const bar=document.createElement('div');
+bar.className='sticky-news';
+const p=document.createElement('p');
+p.append(STICKY_NEWS.text+' ');
+const a=document.createElement('a');
+a.href=STICKY_NEWS.href;a.textContent=STICKY_NEWS.link;
+p.append(a);bar.append(p);
+header.prepend(bar);
+})();
