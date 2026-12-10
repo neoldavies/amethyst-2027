@@ -105,3 +105,4 @@ html.dark .sticky-news{background:#243024;border-bottom-color:var(--sage)}
 @media(prefers-reduced-motion:no-preference){.team-card-join{transition:transform .2s,box-shadow .2s}}
 @media(prefers-reduced-motion:reduce){.team-card-join:hover{transform:none}}
 html.dark .team-card-join{background:#243024}
+.footer-bottom a{color:inherit;text-decoration:underline;text-underline-offset:3px}.footer-bottom a:hover,.footer-bottom a:focus-visible{color:var(--accent)}
