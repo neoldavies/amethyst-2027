@@ -106,3 +106,4 @@ html.dark .sticky-news{background:#243024;border-bottom-color:var(--sage)}
 @media(prefers-reduced-motion:reduce){.team-card-join:hover{transform:none}}
 html.dark .team-card-join{background:#243024}
 .footer-bottom a{color:inherit;text-decoration:underline;text-underline-offset:3px}.footer-bottom a:hover,.footer-bottom a:focus-visible{color:var(--accent)}
+.aftercare-list{list-style:none;padding:0;margin:0 0 18px}.aftercare-list li{font-size:13px;color:var(--muted);line-height:1.85;padding:6px 0 6px 18px;position:relative}.aftercare-list li::before{content:"";position:absolute;left:0;top:15px;width:6px;height:6px;border-radius:50%;background:var(--accent)}.aftercare-list strong{color:var(--ink,inherit);font-weight:600}.news-body h3{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin:26px 0 8px}
